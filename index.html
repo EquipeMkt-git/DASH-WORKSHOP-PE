@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop Planejamento Estratégico - Vendas</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<style>
+:root{--blue:#087ff5;--blue2:#2d9cff;--bg:#000;--surface:#08090c;--card:#111216;--field:#17191f;--border:#25272e;--text:#f5f6f8;--muted:#a6a8b1;--dim:#72757e;--green:#20c875;--red:#ff7f8b;--yellow:#ffb020}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#000;color-scheme:dark}
+body{margin:0;background:#000;color:var(--text);font:13px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #64b3ff;outline-offset:2px}
+
+/* sidebar */
+:root{--side-w:238px}body.side-collapsed{--side-w:68px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side-w);transition:width .2s ease;overflow:hidden;padding:26px 16px 20px;display:flex;flex-direction:column;background:#000;border-right:1px solid #191b20;z-index:110}
+.sidebar-title{padding:0 12px 22px;margin-bottom:18px;border-bottom:1px solid #191b20}
+.sidebar-title strong{display:block;font-size:18px}.sidebar-title span{display:block;margin-top:5px;font-size:11px;color:var(--dim);line-height:1.5}
+.menu-title{padding:0 12px 8px;color:#5c6069;font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+.nav{display:grid;gap:5px}
+.nav button{height:44px;border:0;border-radius:8px;padding:0 12px;display:flex;align-items:center;gap:10px;color:var(--muted);background:transparent;text-align:left;transition:.18s}
+.nav button:hover{background:#14161b;color:#fff;transform:translateX(2px)}.nav button.active{background:var(--blue);color:#fff}
+.nav-icon{width:18px;text-align:center}
+.side-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.side-toggle{flex:none;width:32px;height:32px;border:1px solid #2a2d35;border-radius:8px;background:#111318;color:#b4bac6;padding:0;font-size:14px;line-height:1}.side-toggle:hover{background:#1c1f26;color:#fff}
+.nav-label{white-space:nowrap}
+body.side-collapsed .sidebar{padding:26px 12px 20px}
+body.side-collapsed .side-head{justify-content:center}
+body.side-collapsed .sidebar-title strong,body.side-collapsed .sidebar-title span.sub,body.side-collapsed .menu-title,body.side-collapsed .nav-label,body.side-collapsed .sidebar-footer{display:none}
+body.side-collapsed .sidebar-title{padding:0 0 16px;margin-bottom:14px}
+body.side-collapsed .nav button{justify-content:center;padding:0}
+body.side-collapsed .nav button:hover{transform:none}
+
+.sidebar-footer{margin-top:auto;padding:16px 12px 0;color:#575b64;font-size:10px;line-height:1.6}
+
+/* layout */
+.app{margin-left:var(--side-w);transition:margin-left .2s ease;padding:0 28px 38px}
+.topbar{min-height:72px;position:sticky;top:0;z-index:90;margin:0 -28px 22px;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;background:rgba(0,0,0,.93);backdrop-filter:blur(14px);border-bottom:1px solid #191b20}
+.brand h1{margin:0;font-size:22px;letter-spacing:-.5px;font-weight:700}.brand p{margin:4px 0 0;color:var(--dim);font-size:11px}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.track-badge{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:0 4px;color:var(--dim);font-size:10px;line-height:1.3;text-align:right}.track-badge b{font-size:18px;color:var(--blue2);font-weight:780;letter-spacing:-.4px}.updated{max-width:230px;color:var(--dim);font-size:10px;text-align:right;line-height:1.5}
+.btn{min-height:40px;padding:0 15px;border:1px solid #30333b;border-radius:999px;color:#eef1f7;background:#18191f;font-weight:600}
+.btn:hover:not(:disabled){background:#25272e;border-color:#3c4049}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover:not(:disabled){background:var(--blue2)}
+.btn.ok{border-color:rgba(32,200,117,.35);color:#a9f0cc}
+
+/* filtros */
+.filters{display:grid;grid-template-columns:1fr 1fr 1.9fr 1.3fr 1.3fr 1.1fr auto;gap:12px;padding:16px;margin-bottom:18px;border:1px solid var(--border);border-radius:13px;background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.filter{display:flex;flex-direction:column;gap:7px;min-width:0}
+.filter label,.field-label{color:#7b8394;font-size:10px;font-weight:750;letter-spacing:.8px;text-transform:uppercase}
+.filter input,.filter select,.search,.select{width:100%;min-height:40px;padding:0 11px;border:1px solid #30333b;border-radius:10px;color:var(--text);background:var(--field);outline:0}
+.filter select option,.select option{background:var(--field);color:var(--text)}
+.filter input:focus,.filter select:focus,.search:focus,.select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,127,245,.12)}
+input[type=date]{color-scheme:dark}
+.reset{align-self:end;min-height:40px;padding:0 14px;border:1px solid #30333b;border-radius:10px;background:transparent;color:#b4bac6}.reset:hover{background:rgba(255,255,255,.04)}
+
+/* notice */
+.notice{padding:12px 15px;margin-bottom:15px;border:1px solid #ffb02055;border-radius:10px;color:#ffdc93;background:#241b0e;font-size:12px;line-height:1.6}
+.notice.error{color:#ffb0bd;background:#251015;border-color:#ff667d55}.notice ul{margin:0;padding-left:18px}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{position:relative;min-width:0;min-height:132px;padding:20px;container-type:inline-size;border:1px solid var(--border);border-radius:14px;background:var(--card);transition:.22s}
+.kpi:hover{transform:translateY(-3px);border-color:#3a3d46;box-shadow:0 18px 40px rgba(0,0,0,.34)}
+.kpi-label{margin-bottom:13px;color:#7c8495;font-size:11px;text-transform:uppercase;letter-spacing:.65px;font-weight:700}
+.kpi-value{font-size:clamp(18px,13cqw,30px);font-weight:780;letter-spacing:-.9px;white-space:nowrap}
+.kpi-value.accent{color:var(--blue)}
+.kpi-footer{margin-top:7px;color:var(--dim);font-size:11px;line-height:1.35}
+.kpi-delta{display:inline-flex;margin-top:8px;font-size:9px;border-radius:999px;padding:3px 7px;background:#17191f;color:#8d929c}
+.kpi-delta.good{color:var(--green);background:rgba(32,200,117,.08)}.kpi-delta.bad{color:var(--red);background:rgba(228,67,79,.08)}
+
+/* metas (barra do topo) */
+.tgoals{flex:none;display:flex;flex-direction:column;gap:7px;width:244px;padding:2px 0}
+.tg-row{display:flex;align-items:baseline;gap:6px;white-space:nowrap;line-height:1.2}
+.tg-label{flex:none;width:62px;color:#7c8495;font-size:9px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.tg-row b{font-size:12px;font-weight:780;letter-spacing:-.2px}.tg-of{color:var(--dim);font-size:10px}
+.tg-st{margin-left:auto;font-size:10px;font-weight:750;color:#8d929c}.tg-st.ok{color:var(--green)}.tg-st.over{color:var(--red)}
+.tg-bar{position:relative;height:4px;margin-top:4px;border-radius:999px;background:#1d1f25}
+.tg-bar i{display:block;height:100%;border-radius:999px;background:var(--blue)}.tg-bar i.ok{background:var(--green)}.tg-bar i.over{background:var(--red)}
+.tg-bar u{position:absolute;top:-2px;width:2px;height:8px;border-radius:1px;background:#fff;opacity:.85;text-decoration:none}
+.brand{flex:none}.brand h1{white-space:nowrap}
+
+/* painéis */
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.panel{min-width:0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.panel:hover{border-color:#333640}
+.panel-title{margin:0;font-size:15px;font-weight:650}.panel-sub{margin:4px 0 14px;color:var(--dim);font-size:11px;line-height:1.5}
+.chart-wrap{position:relative;height:310px}
+
+/* funil */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.stage{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;min-height:50px;padding:10px 16px;border:1px solid rgba(8,127,245,.35);border-radius:14px;background:linear-gradient(135deg,rgba(8,127,245,.16),rgba(45,156,255,.06))}
+.stage b{display:block;font-size:12px}.stage small{display:block;margin-top:2px;color:var(--dim);font-size:9px}.stage .v{font-size:18px;font-weight:800}
+.conn{display:flex;gap:6px;align-items:center;min-height:16px;color:var(--dim);font-size:10px;font-weight:700}.conn i{color:#4ba4ff;font-style:normal;font-size:11px;font-weight:800}
+
+/* decisão */
+.decision{display:grid;grid-template-columns:1.35fr .95fr;gap:14px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.card h3{margin:0 0 3px;font-size:14px}.card .sub{font-size:10px;color:var(--dim);margin-bottom:13px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mini{height:30px;padding:0 10px;border:1px solid #30333a;border-radius:8px;background:#15171c;color:#c9cdd5;font-size:10px}.mini:hover:not(:disabled){border-color:var(--blue);color:#fff}
+.summary{font-size:13px;line-height:1.7;color:#d9dce3}.summary strong{color:#fff}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.pill{font-size:10px;border:1px solid #2e3138;background:#111318;color:#bfc3cb;border-radius:999px;padding:6px 9px}
+.pill.good{color:var(--green);border-color:rgba(32,200,117,.25);background:rgba(32,200,117,.06)}.pill.bad{color:var(--red);border-color:rgba(228,67,79,.25);background:rgba(228,67,79,.06)}
+.alerts{display:grid;gap:8px}
+.alert{display:grid;grid-template-columns:8px 1fr;gap:9px;padding:9px 10px;background:#0d0f13;border:1px solid #1f2228;border-radius:10px;font-size:11px;line-height:1.45;color:#c4c8d0}
+.alert i{width:8px;height:8px;border-radius:50%;margin-top:4px;background:var(--yellow)}.alert.critical i{background:#e4434f}.alert.good i{background:var(--green)}
+
+/* detalhamento */
+.detail-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:12px;background:var(--card);border:1px solid var(--border);flex-wrap:wrap}
+.tab{min-height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#8e96a7;font-size:11px;font-weight:700}
+.tab:hover{color:#e7eaf1;background:rgba(255,255,255,.045)}.tab.active{color:#fff;background:var(--blue);box-shadow:0 7px 18px rgba(8,127,245,.2)}
+.dfield{display:flex;flex-direction:column;gap:7px}.dfield .search{min-width:240px}.dfield .select{min-width:160px}
+.sel-label{color:var(--dim);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}.sel-chip{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 6px 0 11px;border:1px solid rgba(8,127,245,.4);border-radius:999px;background:rgba(8,127,245,.1);color:#cfe4ff;font-size:11px}.sel-chip b{color:#fff}.sel-chip button{width:20px;height:20px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#cfe4ff;padding:0;font-size:10px}.sel-chip button:hover{background:rgba(255,255,255,.18)}.sub-title{margin:4px 0 10px;font-size:13px;font-weight:700;color:#d6dae3}.crumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-2px 0 12px;color:var(--dim);font-size:10px}
+.crumb button{border:0;padding:0;background:transparent;color:#5eb0ff;font-weight:750}.crumb button:hover{color:#9ccfff}.crumb .cur{color:#cbd0da;font-weight:700}
+.table-wrap{width:100%;max-height:620px;overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{width:100%;min-width:1750px;border-collapse:collapse;font-size:11px}
+thead th{position:sticky;top:0;z-index:2;padding:13px 12px;background:var(--card);border-bottom:1px solid #2a2d35;color:#7f8798;font-size:10px;font-weight:700;letter-spacing:.25px;text-align:left;text-transform:uppercase;white-space:nowrap}
+th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:#fff}.arrow{margin-left:4px;font-size:9px;opacity:.8}
+td{padding:12px;color:#b9bfcc;border-top:1px solid #1d1f25;white-space:nowrap;vertical-align:middle}
+tbody tr:hover td{background:#101217}
+tr.total td{font-weight:750;color:#e7eaf0;background:rgba(8,127,245,.07)!important;border-top:1px solid rgba(8,127,245,.25)}
+.name-cell{max-width:360px;overflow:hidden;text-overflow:ellipsis;color:#f3f5f8;font-weight:650}
+#nameTip{position:fixed;z-index:9999;max-width:520px;padding:9px 12px;border:1px solid #30333b;border-radius:9px;background:#14161b;color:#f3f5f8;font-size:12px;font-weight:600;line-height:1.45;word-break:break-all;box-shadow:0 12px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .12s}#nameTip.on{opacity:1}#nameTip small{display:block;margin-top:3px;color:#9aa3b2;font-weight:500}
+.link{display:inline-flex;gap:7px;align-items:center;max-width:100%;padding:0;border:0;background:transparent;color:inherit;font-weight:700;text-align:left}
+.link:hover{color:#6db6ff}.link .ar{color:var(--blue)}
+.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.empty{padding:28px;text-align:center;color:var(--dim)}
+
+/* badges / toggles */
+.badge{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.1);font-size:10px;font-weight:750}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-on{color:#48d89a;background:rgba(72,216,154,.08)}.b-off{color:#ff7b8f;background:rgba(255,95,120,.08)}.b-warn{color:#ffc83d;background:rgba(255,200,61,.08)}.b-unk{color:#8e96a7;background:rgba(142,150,167,.08)}
+.toggle-wrap{display:inline-flex;align-items:center;gap:8px}
+.toggle{position:relative;width:38px;height:22px;padding:0;border:0;border-radius:999px;background:#353b47;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:.18s}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#c8ced8;transition:.18s}
+.toggle.on{background:var(--blue)}.toggle.on::after{transform:translateX(16px);background:#fff}
+.toggle-label{color:#8e96a7;font-size:9px;font-weight:700}
+.budget{display:inline-flex;align-items:center;gap:7px}.budget b{color:#d8dce5}.budget small{color:var(--dim);font-size:9px}
+.edit{width:26px;height:26px;border:1px solid rgba(8,127,245,.35);border-radius:8px;color:#5eb0ff;background:rgba(8,127,245,.08)}.edit:hover:not(:disabled){background:rgba(8,127,245,.18)}
+.score{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:24px;border-radius:999px;font-size:10px;font-weight:700;border:1px solid #31343b;background:#15171c}
+.score.good{color:var(--green);border-color:rgba(32,200,117,.28);background:rgba(32,200,117,.07)}.score.mid{color:var(--yellow);border-color:rgba(255,176,32,.28);background:rgba(255,176,32,.07)}.score.bad{color:var(--red);border-color:rgba(228,67,79,.28);background:rgba(228,67,79,.07)}
+.act{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:7px;font-size:9px;font-weight:650;border:1px solid #30333a;background:#14161b;color:#d0d3da}
+.act.scale{color:var(--green);border-color:rgba(32,200,117,.25);background:rgba(32,200,117,.07)}.act.pause{color:var(--red);border-color:rgba(228,67,79,.25);background:rgba(228,67,79,.07)}.act.reduce{color:var(--yellow);border-color:rgba(255,176,32,.25);background:rgba(255,176,32,.07)}
+.gar{display:inline-flex;align-items:center;gap:6px;color:#d3d7e0;font-weight:600}.gar i{width:6px;height:6px;border-radius:50%;background:#ff6b7d}.gar-more{margin-left:6px;color:#7f8798;font-size:10px}.gar-empty{color:#454953}.kpi-worst{display:flex;gap:4px;align-items:center;margin-top:5px}.wchip{padding:2px 7px;border-radius:999px;border:1px solid rgba(228,67,79,.3);background:rgba(228,67,79,.1);color:#ffb0bb;font-size:9px;font-weight:700;white-space:nowrap;cursor:help}.wchip.more{color:#a6a8b1;background:#14161b;border-color:#2e3138}.preview-btn{height:28px;padding:0 10px;border:1px solid #30333b;border-radius:8px;background:#18191f;color:#d8dbe1;font-size:10px;font-weight:650}.preview-btn:hover:not(:disabled){border-color:var(--blue);color:#fff}
+
+details.diag{color:var(--muted);line-height:1.7}details.diag summary{cursor:pointer;color:var(--text)}details.diag ul{padding-left:20px;margin-bottom:0}
+.footer{padding:12px 2px;color:#575b64;font-size:10px;line-height:1.7;text-align:right}
+.history-table{min-width:900px}
+
+/* modais */
+.modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
+.dialog{width:min(430px,100%);padding:22px;border:1px solid #30333b;border-radius:16px;background:#0c0d11;box-shadow:0 28px 80px rgba(0,0,0,.55)}
+.dialog h2{margin:0 0 5px;font-size:20px}.dialog p{margin:0 0 16px;color:var(--dim);font-size:11px;line-height:1.6}
+.field{display:grid;gap:6px;margin-bottom:12px}.field label{color:#8b909b;font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+.field input,.field select{width:100%;height:42px;padding:0 12px;border:1px solid #30333b;border-radius:10px;background:var(--field);color:#fff;outline:0}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,127,245,.12)}
+.err{min-height:18px;color:var(--red);font-size:11px;margin:4px 0 8px}
+.actions{display:flex;justify-content:flex-end;gap:8px}
+.goal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.preview-dialog{width:min(760px,100%);max-height:94vh;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.preview-frame-wrap{min-height:360px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+.preview-frame{display:block;width:100%;height:min(62vh,640px);min-height:360px;border:0;background:#fff}
+.preview-links{display:grid;gap:10px;padding:6px 0}.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 18px;border:1px solid #30333b;border-radius:12px;background:#15171c;color:#f5f6f8;text-decoration:none;font-weight:650}.plink:hover{border-color:var(--blue);background:#1a1d24}.plink.primary{background:var(--blue);border-color:var(--blue)}.plink small{display:block;color:#c8d6ea;font-weight:400;font-size:10px;margin-top:2px}.plink.primary small{color:#dbeaff}.preview-status{margin:0!important;min-height:18px;color:var(--muted)!important}
+.preview-status a{color:#5eb0ff}
+
+/* loading */
+.loading{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:rgba(0,0,0,.96)}
+.loader{width:40px;height:40px;border:3px solid rgba(255,255,255,.08);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== VENDAS (bloco separado; não altera estilos da parte de leads) ===== */
+.sales{margin:16px 0}
+.sales-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.sales-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;max-width:560px;margin-bottom:16px}
+.sales-chart{margin-bottom:16px;padding:16px;border:1px solid var(--border);border-radius:12px;background:#0a0b0e}
+.kpi-value.money{color:var(--green)}
+.vtab{min-height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#8e96a7;font-size:11px;font-weight:700}
+.vtab:hover{color:#e7eaf1;background:rgba(255,255,255,.045)}.vtab.active{color:#fff;background:var(--blue);box-shadow:0 7px 18px rgba(8,127,245,.2)}
+.roas-good{color:var(--green);font-weight:700}.roas-bad{color:var(--red);font-weight:700}
+.sales details.diag{margin-top:14px}
+/* Visualizações: Leads (padrão) x Vendas. Só esconde/mostra; não muda nada da parte de leads. */
+.view-switch{display:inline-flex;gap:6px;padding:5px;margin-bottom:18px;border-radius:12px;background:var(--card);border:1px solid var(--border)}
+.view-switch button{min-height:38px;padding:0 18px;border:0;border-radius:9px;background:transparent;color:#8e96a7;font-size:12px;font-weight:750}
+.view-switch button:hover{color:#e7eaf1;background:rgba(255,255,255,.045)}.view-switch button.active{color:#fff;background:var(--blue);box-shadow:0 7px 18px rgba(8,127,245,.2)}
+body:not(.view-sales) #sales{display:none!important}
+body.view-sales #filters,body.view-sales #hiddenLeads,body.view-sales #importStatus,body.view-sales #kpis,body.view-sales #funnel,
+body.view-sales #details,body.view-sales #decision,body.view-sales #leadDiag,body.view-sales #goals,body.view-sales #trackBadge,body.view-sales #importBtn{display:none!important}
+body.view-sales .sales{margin-top:0}
+
+@media(max-width:1200px){.sidebar{display:none}.app{margin:0;padding:0 18px 28px}.topbar{margin:0 -18px 18px;padding:10px 18px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.decision{grid-template-columns:1fr}}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.tgoals{width:100%}.app{padding:0 12px 22px}.topbar{position:relative;flex-direction:column;align-items:flex-start;margin:0 -12px 14px;padding:12px}.header-actions{width:100%;justify-content:flex-start}.updated{text-align:left;max-width:none;width:100%}.filters{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{min-height:110px;padding:15px}.goal-grid{grid-template-columns:1fr}.footer{text-align:left}.dfield .search,.dfield .select{min-width:0;width:100%}.sales-filters{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate" hidden style="position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:#000;padding:20px">
+  <div class="dialog" style="text-align:center">
+    <h2>Workshop PE 2027 · Vendas</h2>
+    <p>Entre com a sua conta @4blue.com.br.</p>
+    <div id="botaoGoogle" style="display:flex;justify-content:center;min-height:44px"></div>
+    <div id="gateErr" class="err" role="alert"></div>
+  </div>
+</div>
+
+<aside class="sidebar" aria-label="Navegação">
+  <div class="sidebar-title"><div class="side-head"><strong id="sideTitle">Workshop PE 2027</strong><button type="button" class="side-toggle" id="sideToggle" aria-label="Recolher menu" aria-expanded="true" title="Recolher menu">«</button></div><span class="sub">Meta Ads + Hotmart<br>Campanha de vendas</span></div>
+  <div class="menu-title">Menu principal</div>
+  <nav class="nav">
+    <button type="button" class="active" data-target="sales" title="Vendas"><span class="nav-icon">$</span><span class="nav-label">Vendas</span></button>
+    <button type="button" data-target="history" title="Histórico"><span class="nav-icon">↺</span><span class="nav-label">Histórico</span></button>
+  </nav>
+  <div class="sidebar-footer">Vendas = Hotmart aprovadas<br>Controles administrativos protegidos</div>
+</aside>
+
+<div id="loading" class="loading"><div class="loader"></div><div>Carregando dados...</div></div>
+
+<main class="app" id="app">
+  <header class="topbar" id="top">
+    <div class="brand"><h1 id="title">Workshop Planejamento Estratégico - Vendas</h1><p>Meta Ads + Hotmart · N4_VENDAS_20270201_WORKSHOP_PE_MDL</p></div>
+    <div class="tgoals" id="goals" aria-label="Metas da campanha"></div>
+    <div class="header-actions">
+      <div id="trackBadge" class="track-badge" title="Leads cruzados com o Meta ÷ total de leads (respeita os filtros)">Leads rastreados<b>—</b></div>
+      <div id="updated" class="updated" aria-live="polite"></div>
+      <button class="btn" id="importBtn" type="button" hidden>Importar Meta Ads</button>
+      <button class="btn" id="authBtn" type="button">Entrar</button>
+      <button class="btn primary" id="refreshBtn" type="button">↻ Atualizar dados</button>
+    </div>
+  </header>
+
+  <div class="view-switch" role="tablist" aria-label="Visualização" hidden style="display:none">
+    <button type="button" class="active" data-view="leads" role="tab">Leads</button>
+    <button type="button" data-view="sales" role="tab">Vendas</button>
+  </div>
+
+  <section class="filters" id="filters">
+    <div class="filter"><label for="since">Data inicial</label><input id="since" type="date"></div>
+    <div class="filter"><label for="until">Data final</label><input id="until" type="date"></div>
+    <div class="filter"><label for="campSearch">Buscar campanha</label><input id="campSearch" type="text" list="campList" autocomplete="off" placeholder="Digite o nome da campanha..."><datalist id="campList"></datalist></div>
+    <div class="filter"><label for="adsetFilter">Público / Conjunto</label><select id="adsetFilter"><option value="">Todos</option></select></div>
+    <div class="filter"><label for="adFilter">Anúncio</label><select id="adFilter"><option value="">Todos</option></select></div>
+    <div class="filter"><label for="pageFilter">Página</label><select id="pageFilter"><option value="">Todas</option></select></div>
+    <button class="reset" id="resetBtn" type="button">Limpar filtros</button>
+  </section>
+
+  <div id="hiddenLeads" class="notice" role="status" hidden></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <div id="importStatus" class="notice" role="status" hidden></div>
+
+  <section class="kpis" id="kpis" aria-label="Indicadores principais"></section>
+
+  <section class="grid" id="funnel">
+    <div class="panel">
+      <h2 class="panel-title">Investimento x CPL x Leads</h2>
+      <div class="panel-sub">Investimento, CPL, leads e MQL por dia</div>
+      <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Evolução diária de investimento, CPL, leads e MQL"></canvas></div>
+      <p id="chartFallback" class="panel-sub" hidden>O gráfico não pôde ser carregado. Indicadores e tabelas continuam disponíveis.</p>
+    </div>
+    <div class="panel">
+      <h2 class="panel-title">Funil</h2>
+      <div class="panel-sub">Jornada até o lead qualificado</div>
+      <div id="funnelBox" class="funnel"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="details">
+    <h2 class="panel-title">Detalhamento</h2>
+    <div class="panel-sub" id="detailSub">Compare a performance por campanha, público, anúncio ou página</div>
+    <div class="detail-controls">
+      <div class="tabs" role="tablist" aria-label="Detalhar por">
+        <button class="tab active" type="button" data-level="campaign">Campanha</button>
+        <button class="tab" type="button" data-level="adset">Público / Conjunto</button>
+        <button class="tab" type="button" data-level="ad">Anúncio</button>
+        <button class="tab" type="button" data-level="page">Página</button>
+      </div>
+      <div class="dfield"><span class="field-label">Buscar</span><input id="tableSearch" class="search" type="search" placeholder="Buscar..."></div>
+      <div class="dfield" id="statusWrap"><span class="field-label">Status</span>
+        <select id="statusFilter" class="select"><option value="all">Todos</option><option value="active">Ativos</option><option value="paused">Desativados</option><option value="limited">Não entregando</option></select>
+      </div>
+    </div>
+    <div id="crumb" class="crumb" hidden></div>
+    <div class="table-wrap"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+
+  <section class="decision" id="decision" style="margin-top:16px">
+    <div class="card">
+      <div class="head-row"><div><h3>Resumo executivo</h3><div class="sub">Leitura automática do período selecionado</div></div><button type="button" class="mini" id="goalsBtn">Definir metas</button></div>
+      <div id="summary" class="summary">Calculando...</div>
+      <div id="pills" class="pills"></div>
+    </div>
+    <div class="card"><h3>Alertas e oportunidades</h3><div class="sub">Pontos que merecem atenção agora</div><div id="alerts" class="alerts"></div></div>
+  </section>
+
+  <!-- ===== VENDAS (seção independente: dados, datas e botões próprios) ===== -->
+  <section class="panel sales" id="sales">
+    <div class="sales-head">
+      <div>
+        <h2 class="panel-title">Vendas</h2>
+        <div class="panel-sub" id="vSub">Hotmart x Meta Ads da campanha N4_VENDAS_20270201_WORKSHOP_PE_MDL.</div>
+      </div>
+      <button class="btn" id="vImportBtn" type="button">Importar Meta vendas</button>
+    </div>
+    <div class="sales-filters">
+      <div class="filter"><label for="vSince">Data inicial</label><input id="vSince" type="date"></div>
+      <div class="filter"><label for="vUntil">Data final</label><input id="vUntil" type="date"></div>
+      <button class="reset" id="vResetBtn" type="button">Limpar filtros</button>
+    </div>
+    <div id="vNotice" class="notice" role="status" hidden></div>
+    <div class="kpis" id="vKpis" aria-label="Indicadores de vendas"></div>
+    <div class="grid">
+      <div class="sales-chart" style="margin-bottom:0">
+        <h3 class="panel-title">Vendas, Investimento e CPA por dia</h3>
+        <div class="panel-sub">Barras: vendas de anúncios por dia (eixo direito). Linhas: investimento e CPA do dia (investimento ÷ vendas) em R$ (eixo esquerdo)</div>
+        <div class="chart-wrap"><canvas id="vChart" role="img" aria-label="Vendas, investimento e CPA por dia da campanha de vendas"></canvas></div>
+      </div>
+      <div class="sales-chart" style="margin-bottom:0">
+        <h3 class="panel-title">Funil de vendas</h3>
+        <div class="panel-sub">Jornada da campanha de vendas no Meta até a venda (SCK de anúncio)</div>
+        <div id="vFunnel" class="funnel"></div>
+        <div id="vFunnelFoot" class="panel-sub" style="margin:12px 0 0;text-align:center"></div>
+      </div>
+    </div>
+    <div class="detail-controls">
+      <div class="tabs" role="tablist" aria-label="Detalhar vendas por">
+        <button class="vtab active" type="button" data-vlevel="campaign">Campanha</button>
+        <button class="vtab" type="button" data-vlevel="adset">Público / Conjunto</button>
+        <button class="vtab" type="button" data-vlevel="ad">Anúncio</button>
+      </div>
+      <div class="dfield"><span class="field-label">Buscar</span><input id="vSearch" class="search" type="search" placeholder="Buscar..."></div>
+      <div class="dfield"><span class="field-label">Status</span>
+        <select id="vStatus" class="select"><option value="all">Todos</option><option value="active">Ativos</option><option value="paused">Desativados</option><option value="limited">Não entregando</option></select>
+      </div>
+    </div>
+    <div id="vCrumb" class="crumb" hidden></div>
+    <div class="table-wrap"><table><thead><tr id="vthead"></tr></thead><tbody id="vtbody"></tbody></table></div>
+    <div id="vNote" class="panel-sub" style="margin:10px 0 0"></div>
+    <div class="sales-chart" style="margin-top:16px">
+      <h3 class="panel-title">Vendas por SCK</h3>
+      <div class="panel-sub">Vendas aprovadas no período por SCK do link de checkout, com visitantes e idas ao checkout de cada página no teste da Arena</div>
+      <div class="table-wrap" style="max-height:none"><table style="min-width:1300px"><thead><tr><th>SCK</th><th>Página (Arena)</th><th>Visitantes únicos</th><th>Idas ao checkout</th><th>Taxa de ida ao checkout</th><th>Vendas</th><th>Taxa de compra</th><th>Compra ÷ checkout</th><th>OB Kit</th><th>OB Gravação</th><th>Conversão OB</th><th>Faturamento</th><th>% do faturamento</th><th>Ticket médio</th><th>Reembolsos</th></tr></thead><tbody id="vSckBody"></tbody></table></div>
+      <div id="vArenaNote" class="panel-sub" style="margin:10px 0 0"></div>
+    </div>
+    <details class="diag"><summary>Conferência das vendas</summary><ul id="vDiag"><li>Aguardando dados.</li></ul></details>
+  </section>
+
+  <details class="panel diag" id="leadDiag"><summary>Conferência dos dados e da correspondência</summary><ul id="diag"><li>Aguardando dados.</li></ul></details>
+
+  <section class="panel" id="history">
+    <h2 class="panel-title">Histórico de alterações</h2>
+    <div class="panel-sub">Registro de status e orçamento alterados pelo dashboard</div>
+    <div class="table-wrap" style="max-height:340px"><table class="history-table"><thead><tr><th>Data / hora</th><th>Usuário</th><th>Entidade</th><th>Ação</th><th>Antes</th><th>Depois</th></tr></thead><tbody id="historyBody"><tr><td colspan="6" class="empty">O histórico aparece para quem pode alterar campanhas.</td></tr></tbody></table></div>
+  </section>
+
+  <footer class="footer">Vendas = transações aprovadas na Hotmart (webhook), separadas pelo SCK do checkout. Investimento = Meta Ads da campanha de vendas.<br>"Atualizar dados" relê a planilha. "Importar Meta vendas" busca os últimos 7 dias na API e atualiza a Central de tráfego. Atualização automática: Meta a cada hora, vendas a cada minuto.</footer>
+</main>
+
+<!-- login -->
+<div class="modal" id="loginModal" hidden>
+  <form class="dialog" id="loginForm" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Acesso administrativo</h2>
+    <p>Entre para ativar/desativar campanhas, públicos e anúncios, alterar orçamento, importar Meta e definir metas.</p>
+    <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <div id="loginErr" class="err" role="alert"></div>
+    <div class="actions"><button class="btn" type="button" id="loginCancel">Cancelar</button><button class="btn primary" type="submit" id="loginSubmit">Entrar</button></div>
+    <div id="sessionInfo" style="margin-top:10px;padding-top:12px;border-top:1px solid #1d2027;color:var(--dim);font-size:10px" hidden></div>
+  </form>
+</div>
+
+<!-- metas -->
+<div class="modal" id="goalModal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="goalTitle">
+    <h2 id="goalTitle">Metas de performance</h2>
+    <p>Referências usadas no score, nas ações recomendadas e nos alertas.</p>
+    <div class="goal-grid">
+      <div class="field"><label for="gCpl">CPL máximo (R$)</label><input id="gCpl" type="number" min="0" step="0.01"></div>
+      <div class="field"><label for="gMql">Taxa de MQL mínima (%)</label><input id="gMql" type="number" min="0" step="0.01"></div>
+      <div class="field"><label for="gCtr">CTR mínimo (%)</label><input id="gCtr" type="number" min="0" step="0.01"></div>
+      <div class="field"><label for="gConv">Conversão da página mínima (%)</label><input id="gConv" type="number" min="0" step="0.01"></div>
+      <div class="field"><label for="gConn">Connect Rate mínimo (%)</label><input id="gConn" type="number" min="0" step="0.01"></div>
+      <div class="field"><label for="gMin">Gasto mínimo para avaliar (R$)</label><input id="gMin" type="number" min="0" step="0.01"></div>
+    </div>
+    <div id="goalErr" class="err" role="alert"></div>
+    <div class="actions"><button class="btn" type="button" id="goalCancel">Cancelar</button><button class="btn primary" type="button" id="goalSave">Salvar metas</button></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BRL = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+const NUM = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:0});
+const PCT = new Intl.NumberFormat('pt-BR', {style:'percent', minimumFractionDigits:2, maximumFractionDigits:2});
+const fBRL = v => v == null ? '—' : BRL.format(v);
+const fNUM = v => v == null ? '—' : NUM.format(v);
+const fPCT = v => v == null ? '—' : PCT.format(v);
+const div = (a, b) => b > 0 ? a / b : null;
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+
+const S = {
+  rows: [], filtered: [], level: 'campaign', drill: {camp:'', campName:'', adset:'', adsetName:''},
+  token: '', user: '', targets: {}, config: null, diagnostics: null,
+  statuses: {ads:{}, adsets:{}, campaigns:{}}, statusState: 'idle',
+  sort: {key:'leads', dir:'desc'}, view: [], chart: null, busy: false, pending: null, links: {}, base: [], view2: [], autoSince: '', autoUntil: ''
+};
+try { S.token = sessionStorage.getItem('vita_token') || ''; } catch (e) {}
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbwB0XcvSJzX5qtLDCUY0NLzsnmYRazNWKYLxBtf4DZ9XBJIRm9ms9jEwYSNKgR9YbEdhQ/exec';
+const CLIENT_ID = '397559732703-q3l6tmt3p6hoc8s3aumsah741u6jmrge.apps.googleusercontent.com';
+let G = { token: '', email: '', nome: '', admin: false };
+function chamar(dados) {
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ api: true }, dados)) })
+    .then(r => r.json());
+}
+function rpc(name, ...args) {
+  return chamar({ acao: 'rpc', acesso: G.token, fn: name, args }).then(r => {
+    if (r.sessao) esquecerConta('Sua sessão expirou. Entre de novo.');
+    if (!r.ok) throw new Error(r.erro || 'Erro no servidor.');
+    return r.dados;
+  });
+}
+function notice(msgs, error) {
+  const b = $('notice'); b.classList.toggle('error', !!error); b.hidden = !msgs.length;
+  b.innerHTML = msgs.length ? '<ul>' + msgs.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '';
+}
+
+/* ================= carga ================= */
+async function load(silent) {
+  if (S.busy) return;
+  S.busy = true; $('refreshBtn').disabled = true; $('refreshBtn').textContent = 'Atualizando...';
+  if (!silent) $('loading').hidden = false;
+  try {
+    const d = await rpc('getDashboardData');
+    S.rows = d.rows || []; S.base = d.base || []; S.links = d.links || {}; S.targets = d.targets || {}; S.config = d.config; S.diagnostics = d.diagnostics;
+    $('title').textContent = d.config.title; $('sideTitle').textContent = d.config.title; document.title = d.config.title;
+    $('updated').innerHTML = 'Planilhas lidas<br>' + esc(d.updatedAt) + (d.metaSyncedAt ? '<br>Meta: ' + esc(new Date(d.metaSyncedAt).toLocaleString('pt-BR')) : '');
+    resetStatusFresh(); setupFilters(); applyFilters();
+    notice(buildWarnings(d));
+  } catch (e) {
+    notice([e.message], true);
+  } finally {
+    S.busy = false; $('refreshBtn').disabled = false; $('refreshBtn').textContent = '↻ Atualizar dados'; $('loading').hidden = true;
+  }
+}
+function buildWarnings(d) {
+  const w = [], x = d.diagnostics;
+  if (x.metaSemPagina) w.push(NUM.format(x.metaSemPagina) + ' registros Meta estão sem página (coluna Página).');
+  if (x.metaSemId) w.push(NUM.format(x.metaSemId) + ' registros Meta sem Ad ID — não terão prévia/controles.');
+  if (x.match.semMatch) w.push(NUM.format(x.match.semMatch) + ' leads sem correspondência no Meta (aparecem sem investimento).');
+  return w;
+}
+function setupFilters() {
+  const days = S.rows.map(r => r.d).sort();
+  const min = days[0] || S.config.dateStart, max = days[days.length - 1] || S.config.today;
+  $('since').min = $('until').min = min; $('since').max = $('until').max = max;
+  // Se o usuário não alterou a data, ela acompanha os dados novos (antes a data final ficava presa no dia da 1ª carga e escondia leads mais recentes).
+  if (!$('since').value || $('since').value === S.autoSince) $('since').value = min;
+  if (!$('until').value || $('until').value === S.autoUntil) $('until').value = max;
+  S.autoSince = min; S.autoUntil = max;
+  const camps = [...new Set(S.rows.map(r => r.c).filter(Boolean))].sort();
+  $('campList').innerHTML = camps.map(c => '<option value="' + esc(c) + '"></option>').join('');
+  const pages = [...new Set(S.rows.map(r => r.p || ''))].sort();
+  const cur = $('pageFilter').value;
+  $('pageFilter').innerHTML = '<option value="">Todas</option>' + pages.map(p => '<option value="' + esc(p) + '">' + esc(p || 'Sem página') + '</option>').join('');
+  $('pageFilter').value = pages.indexOf(cur) > -1 ? cur : '';
+  fillCascade();
+}
+function baseCampaignRows() {
+  const q = norm($('campSearch').value);
+  return q ? S.rows.filter(r => norm(r.c).indexOf(q) > -1) : S.rows;
+}
+function fillCascade(keepAdset) {
+  const base = baseCampaignRows();
+  const sets = [...new Set(base.map(r => r.a).filter(Boolean))].sort();
+  const curSet = keepAdset ? $('adsetFilter').value : '';
+  $('adsetFilter').innerHTML = '<option value="">Todos</option>' + sets.map(a => '<option value="' + esc(a) + '">' + esc(a) + '</option>').join('');
+  $('adsetFilter').value = sets.indexOf(curSet) > -1 ? curSet : '';
+  const sel = $('adsetFilter').value;
+  const ads = [...new Set(base.filter(r => !sel || r.a === sel).map(r => r.n).filter(Boolean))].sort();
+  const curAd = $('adFilter').value;
+  $('adFilter').innerHTML = '<option value="">Todos</option>' + ads.map(a => '<option value="' + esc(a) + '">' + esc(a) + '</option>').join('');
+  $('adFilter').value = ads.indexOf(curAd) > -1 ? curAd : '';
+}
+function inFilters(r) {
+  const since = $('since').value, until = $('until').value;
+  if (since && r.d < since) return false;
+  if (until && r.d > until) return false;
+  const q = norm($('campSearch').value);
+  if (q && norm(r.c).indexOf(q) < 0) return false;
+  const a = $('adsetFilter').value; if (a && r.a !== a) return false;
+  const n = $('adFilter').value; if (n && r.n !== n) return false;
+  const p = $('pageFilter').value; if (p && (r.p || '') !== p) return false;
+  return true;
+}
+function applyFilters() { S.filtered = S.rows.filter(inFilters); renderAll(); }
+
+/* ================= métricas ================= */
+function sum(rows) {
+  const t = {s:0, im:0, k:0, v:0, l:0, m:0, t:0, u:0};
+  rows.forEach(r => { t.s += r.s; t.im += r.im; t.k += r.k; t.v += r.v; t.l += r.l; t.m += r.m; t.t += r.t; t.u += r.u; });
+  return t;
+}
+function metrics(t) {
+  return {
+    cpl: div(t.s, t.l), cpm: t.im > 0 ? t.s / t.im * 1000 : null, ctr: div(t.k, t.im),
+    connect: div(t.v, t.k), conv: div(t.l, t.v), mqlRate: div(t.m, t.l), mqlCost: div(t.s, t.m), track: div(t.t, t.l + t.u)
+  };
+}
+/* Leads de base (Linketree, Instagram, ManyChat, e-mail, Vitalício): somados por data; só os filtros de data valem para eles. */
+function sumBase(de, ate) {
+  const t = {l:0, m:0};
+  (S.base || []).forEach(r => { if ((!de || r.d >= de) && (!ate || r.d <= ate)) { t.l += r.l; t.m += r.m; } });
+  return t;
+}
+function prevRange() {
+  const a = $('since').value, b = $('until').value; if (!a || !b) return null;
+  const A = new Date(a + 'T12:00:00Z'), B = new Date(b + 'T12:00:00Z');
+  const n = Math.round((B - A) / 86400000) + 1;
+  const e = new Date(A.getTime() - 86400000), s = new Date(e.getTime() - (n - 1) * 86400000);
+  return {s: s.toISOString().slice(0, 10), e: e.toISOString().slice(0, 10)};
+}
+
+/* ================= render geral ================= */
+function renderAll() { renderHidden(); renderGoals(); renderKpis(); renderChart(); renderFunnel(); renderTable(); renderDecision(); renderDiag(); }
+
+/* Aviso quando algum filtro (data, campanha, público, anúncio, página) esconde leads: evita "sumirem" leads sem explicação. */
+function renderHidden() {
+  const el = $('hiddenLeads');
+  const all = sum(S.rows).l, shown = sum(S.filtered).l, hid = all - shown;
+  if (hid <= 0) { el.hidden = true; el.textContent = ''; return; }
+  const byDay = {};
+  S.rows.forEach(r => { if (r.l > 0 && !inFilters(r)) byDay[r.d] = (byDay[r.d] || 0) + r.l; });
+  const dias = Object.keys(byDay).sort().map(d => d.split('-').reverse().slice(0, 2).join('/') + ': ' + byDay[d]).join(' · ');
+  el.hidden = false;
+  el.innerHTML = '<strong>' + NUM.format(hid) + ' leads</strong> estão fora dos filtros atuais (' + NUM.format(shown) + ' de ' + NUM.format(all) + ' exibidos)' +
+    (dias ? ' — por dia: ' + esc(dias) : '') + '. <a href="#" id="clearHidden" style="color:inherit;text-decoration:underline">Limpar filtros</a>';
+  $('clearHidden').onclick = e => { e.preventDefault(); $('resetBtn').click(); };
+}
+
+/* Metas da campanha inteira (ignora os filtros). Meta de leads = leads de anúncio + leads de base. */
+function renderGoals() {
+  const M = (S.config && S.config.metas) || {}, el = $('goals');
+  const t = sum(S.rows), m = metrics(t), b = sumBase('', '');
+  let h = '';
+  if (M.cpl > 0) {
+    const cpl = m.cpl, ok = cpl != null && cpl <= M.cpl, cls = cpl == null ? '' : ok ? 'ok' : 'over';
+    const scale = Math.max(cpl || 0, M.cpl) * 1.15;
+    const fill = cpl == null ? 0 : cpl / scale * 100, mark = M.cpl / scale * 100;
+    const dif = cpl == null ? '—' : (cpl >= M.cpl ? '+' : '−') + Math.abs(cpl / M.cpl * 100 - 100).toFixed(1).replace('.', ',') + '%';
+    const tip = cpl == null ? 'Ainda sem leads de anúncio.' : 'CPL atual ' + fBRL(cpl) + ' · meta ' + fBRL(M.cpl) + ' · ' + (ok ? fBRL(M.cpl - cpl) + ' abaixo da meta' : fBRL(cpl - M.cpl) + ' acima da meta') + '. Investimento ÷ leads de anúncio, campanha inteira (ignora os filtros).';
+    h += '<div class="tgoal" title="' + esc(tip) + '"><div class="tg-row"><span class="tg-label">Meta CPL</span><b>' + fBRL(cpl) + '</b><span class="tg-of">/ ' + fBRL(M.cpl) + '</span><span class="tg-st ' + cls + '">' + dif + '</span></div>' +
+      '<div class="tg-bar"><i class="' + cls + '" style="width:' + Math.min(100, fill).toFixed(1) + '%"></i><u style="left:' + mark.toFixed(1) + '%"></u></div></div>';
+  }
+  if (M.leads > 0) {
+    const total = t.l + b.l, pct = total / M.leads, ok = pct >= 1;
+    const tip = 'Anúncios ' + fNUM(t.l) + ' + base ' + fNUM(b.l) + ' = ' + fNUM(total) + ' de ' + fNUM(M.leads) + ' leads · ' + (ok ? fNUM(total - M.leads) + ' acima da meta' : 'faltam ' + fNUM(M.leads - total)) + '. Campanha inteira (ignora os filtros).';
+    h += '<div class="tgoal" title="' + esc(tip) + '"><div class="tg-row"><span class="tg-label">Meta leads</span><b>' + fNUM(total) + '</b><span class="tg-of">/ ' + fNUM(M.leads) + '</span><span class="tg-st ' + (ok ? 'ok' : '') + '">' + fPCT(pct) + '</span></div>' +
+      '<div class="tg-bar"><i class="' + (ok ? 'ok' : '') + '" style="width:' + Math.min(100, pct * 100).toFixed(1) + '%"></i></div></div>';
+  }
+  el.hidden = !h; el.innerHTML = h;
+}
+
+function renderKpis() {
+  const t = sum(S.filtered), m = metrics(t);
+  $('trackBadge').querySelector('b').textContent = fPCT(m.track);
+  const pr = prevRange(), pv = pr ? sum(S.rows.filter(r => r.d >= pr.s && r.d <= pr.e)) : null, pm = pv ? metrics(pv) : null;
+  const tb = sumBase($('since').value, $('until').value), pb = pr ? sumBase(pr.s, pr.e) : null;
+  const items = [
+    ['Investimento', fBRL(t.s), 'Meta Ads', 'accent', t.s, pv && pv.s, true],
+    ['Leads', fNUM(t.l), 'E-mails únicos inscritos', '', t.l, pv && pv.l, false],
+    ['MQL', fNUM(t.m), 'Leads qualificados por cargo e faturamento', '', t.m, pv && pv.m, false],
+    ['CPL', fBRL(m.cpl), 'Investimento ÷ leads', 'accent', m.cpl, pm && pm.cpl, true],
+    ['Custo por MQL', fBRL(m.mqlCost), 'Investimento ÷ MQL', '', m.mqlCost, pm && pm.mqlCost, true],
+    ['Taxa de MQL', fPCT(m.mqlRate), 'MQL ÷ leads', '', m.mqlRate, pm && pm.mqlRate, false],
+    ['CPM', fBRL(m.cpm), 'Investimento ÷ impressões × 1.000', '', m.cpm, pm && pm.cpm, true],
+    ['CTR do link', fPCT(m.ctr), 'Cliques no link ÷ impressões', '', m.ctr, pm && pm.ctr, false],
+    ['Lead de base', fNUM(tb.l), fNUM(tb.m) + (tb.m === 1 ? ' MQL' : ' MQLs'), '', tb.l, pb && pb.l, false, 'Inscritos que não vieram de anúncio (Linketree, Instagram, ManyChat, e-mail, Vitalício). Respeita só as datas do filtro, não campanha, público, anúncio ou página.'],
+    ['Conversão da página', fPCT(m.conv), 'Leads ÷ visualizações da página', '', m.conv, pm && pm.conv, false]
+  ];
+  $('kpis').innerHTML = items.map(([label, value, foot, cls, cur, prev, inv, tip]) => {
+    let d = '<span class="kpi-delta">Sem comparativo</span>';
+    if (cur != null && prev) {
+      const v = (cur - prev) / Math.abs(prev), good = inv ? v < 0 : v > 0;
+      d = '<span class="kpi-delta ' + (Math.abs(v) < .005 ? '' : good ? 'good' : 'bad') + '">' + (v > 0 ? '↑ ' : v < 0 ? '↓ ' : '• ') + Math.abs(v * 100).toFixed(1).replace('.', ',') + '% vs período anterior</span>';
+    }
+    return '<div class="kpi"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><div class="kpi-label">' + esc(label) + '</div><div class="kpi-value ' + cls + '">' + esc(value) + '</div><div class="kpi-footer">' + esc(foot) + '</div>' + d + '</div>';
+  }).join('');
+}
+
+function renderChart() {
+  const map = {};
+  S.filtered.forEach(r => { const x = map[r.d] || (map[r.d] = {s:0, l:0, m:0}); x.s += r.s; x.l += r.l; x.m += r.m; });
+  const days = Object.keys(map).sort();
+  if (S.chart) { S.chart.destroy(); S.chart = null; }
+  if (!window.Chart) { $('chartFallback').hidden = false; return; }
+  $('chartFallback').hidden = true;
+  const tick = {color: '#72757e', font: {size: 10}};
+  try {
+    S.chart = new Chart($('chart'), {
+      data: {
+        labels: days.map(d => d.slice(8, 10) + '/' + d.slice(5, 7)),
+        datasets: [
+          {type:'line', label:'Investimento', data: days.map(d => map[d].s), borderColor:'#5f6672', tension:.35, borderWidth:2, pointRadius:2.5, yAxisID:'money'},
+          {type:'line', label:'CPL', data: days.map(d => map[d].l > 0 ? map[d].s / map[d].l : 0), borderColor:'#ffb020', tension:.35, borderWidth:2, pointRadius:2.5, yAxisID:'money'},
+          {type:'bar', label:'Leads', data: days.map(d => map[d].l), backgroundColor:'rgba(8,127,245,.22)', borderColor:'#087ff5', borderWidth:1, borderRadius:6, yAxisID:'count'},
+          {type:'bar', label:'MQL', data: days.map(d => map[d].m), backgroundColor:'rgba(32,200,117,.28)', borderColor:'#20c875', borderWidth:1, borderRadius:6, yAxisID:'count'}
+        ]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false, animation:false, interaction:{mode:'index', intersect:false},
+        plugins: {
+          legend: {labels: {color:'#a6a8b1', usePointStyle:true, boxWidth:10, font:{size:11}}},
+          tooltip: {backgroundColor:'#18191f', titleColor:'#fff', bodyColor:'#c8cad0', borderColor:'#343740', borderWidth:1, callbacks: {
+            title: it => it.length ? days[it[0].dataIndex] : '',
+            label: c => c.dataset.label + ': ' + (c.dataset.yAxisID === 'money' ? fBRL(c.raw) : fNUM(c.raw))
+          }}
+        },
+        scales: {
+          x: {ticks: tick, grid: {display:false}},
+          money: {position:'left', beginAtZero:true, ticks: Object.assign({callback: v => 'R$ ' + NUM.format(v)}, tick), grid: {color:'rgba(255,255,255,.055)'}},
+          count: {position:'right', beginAtZero:true, ticks: Object.assign({precision:0}, tick), grid: {drawOnChartArea:false}}
+        }
+      }
+    });
+  } catch (e) { $('chartFallback').hidden = false; }
+}
+
+function renderFunnel() {
+  const t = sum(S.filtered);
+  const st = [['Impressões', t.im, 'Topo do funil'], ['Cliques no link', t.k, 'CTR'], ['Visualização de página', t.v, 'Connect Rate'], ['Leads', t.l, 'Conversão da página'], ['MQL', t.m, 'Taxa de MQL']];
+  const widths = [100, 90, 80, 70, 60];
+  $('funnelBox').innerHTML = st.map((s, i) => {
+    let h = '<div class="stage" style="width:' + widths[i] + '%"><div><b>' + esc(s[0]) + '</b><small>' + esc(s[2]) + '</small></div><div class="v">' + fNUM(s[1]) + '</div></div>';
+    if (i < st.length - 1) h += '<div class="conn"><span>↓</span><i>' + fPCT(div(st[i + 1][1], s[1]) || 0) + '</i></div>';
+    return h;
+  }).join('');
+}
+
+/* ================= detalhamento ================= */
+/* Agrupamento pelo ID do Meta (campanhas, públicos e anúncios com o mesmo nome mas IDs diferentes ficam em linhas separadas).
+   Só quando não há ID (lead sem correspondência) usa o nome, dentro da campanha/público de origem. */
+const kCamp = r => r.ci ? 'id:' + r.ci : 'n:' + norm(r.c);
+const kSet = r => r.ai ? 'id:' + r.ai : kCamp(r) + '|n:' + norm(r.a);
+const kAd = r => r.ni ? 'id:' + r.ni : kSet(r) + '|n:' + norm(r.n);
+function groupRows(level) {
+  const map = {};
+  S.filtered.forEach(r => {
+    if (level === 'adset' || level === 'ad') {
+      if (S.drill.camp && kCamp(r) !== S.drill.camp) return;
+    }
+    if (level === 'ad' && S.drill.adset && kSet(r) !== S.drill.adset) return;
+    let key, name;
+    if (level === 'campaign') { key = kCamp(r); name = r.c; }
+    else if (level === 'adset') { key = kSet(r); name = r.a; }
+    else if (level === 'ad') { key = kAd(r); name = r.n; }
+    else { key = r.p || ''; name = r.p || 'Sem página'; }
+    if (!name) return;
+    const x = map[key] || (map[key] = {key, name, id:'', campKey:'', campName:'', adsetKey:'', adsetName:'', t:{s:0, im:0, k:0, v:0, l:0, m:0, t:0, u:0}});
+    const id = level === 'campaign' ? r.ci : level === 'adset' ? r.ai : level === 'ad' ? r.ni : '';
+    if (id && !x.id) x.id = id;
+    x.campKey = kCamp(r); x.campName = r.c;
+    x.adsetKey = kSet(r); x.adsetName = r.a;
+    ['s', 'im', 'k', 'v', 'l', 'm', 't', 'u'].forEach(f => x.t[f] += r[f]);
+  });
+  return Object.values(map);
+}
+
+function scoreOf(t, m) {
+  const g = S.targets || {}, W = {cpl:30, mql:25, ctr:15, conv:15, conn:10, vol:5};
+  const neutral = w => w * .5;
+  const hi = (v, tg, w) => tg > 0 ? w * Math.max(0, Math.min(1, (v || 0) / tg)) : neutral(w);
+  const lo = (v, tg, w) => tg > 0 ? (v > 0 ? w * Math.max(0, Math.min(1, tg / v)) : 0) : neutral(w);
+  let s = (t.l > 0 ? lo(m.cpl, g.cpl, W.cpl) : 0) + hi(m.mqlRate, g.mqlRate, W.mql) + hi(m.ctr, g.ctr, W.ctr) + hi(m.conv, g.pageConversion, W.conv) + hi(m.connect, g.connectRate, W.conn) + (g.minSpend > 0 ? W.vol * Math.min(1, t.s / g.minSpend) : neutral(W.vol));
+  if (g.minSpend > 0 && t.s < g.minSpend) s = Math.min(s, 59);
+  if (g.minSpend > 0 && t.s >= g.minSpend && t.l === 0) s = Math.min(s, 39);
+  return Math.round(Math.max(0, Math.min(100, s)));
+}
+function worstKpis(t, m) {
+  const g = S.targets || {};
+  if (g.minSpend > 0 && t.s < g.minSpend) return [];
+  const out = [];
+  // menor é melhor
+  if (g.cpl > 0) {
+    if (t.s > 0 && t.l === 0) out.push({k:'CPL', dev:9.99, txt:'sem leads', det:'CPL: sem leads com ' + fBRL(t.s) + ' investidos (meta ' + fBRL(g.cpl) + ')'});
+    else if (m.cpl != null && m.cpl > g.cpl) { const d = m.cpl / g.cpl - 1; out.push({k:'CPL', dev:d, txt:'+' + Math.round(d * 100) + '%', det:'CPL ' + fBRL(m.cpl) + ' · meta ' + fBRL(g.cpl) + ' (+' + Math.round(d * 100) + '%)'}); }
+  }
+  // maior é melhor
+  [['Taxa MQL', m.mqlRate, g.mqlRate], ['CTR', m.ctr, g.ctr], ['Conv. página', m.conv, g.pageConversion], ['Connect Rate', m.connect, g.connectRate]].forEach(([k, v, meta]) => {
+    if (!(meta > 0)) return;
+    const val = v || 0;
+    if (val < meta) { const d = 1 - val / meta; out.push({k, dev:d, txt:'−' + Math.round(d * 100) + '%', det:k + ' ' + fPCT(val) + ' · meta ' + fPCT(meta) + ' (−' + Math.round(d * 100) + '%)'}); }
+  });
+  return out.sort((a, b) => b.dev - a.dev);
+}
+function gargaloCell(e) {
+  const w = e.worst || [];
+  if (!w.length || (e.rec.cls !== 'pause' && e.rec.cls !== 'reduce')) return '<td class="gar-empty">—</td>';
+  const tip = esc('Fora da meta, do pior para o menos pior:\n' + w.map(x => '• ' + x.det).join('\n'));
+  return '<td title="' + tip + '" style="cursor:help"><span class="gar"><i></i>' + esc(w[0].k) + ' ' + esc(w[0].txt) + '</span>' + (w.length > 1 ? '<small class="gar-more">+' + (w.length - 1) + '</small>' : '') + '</td>';
+}
+function kcell(e, k, texto) {
+  const w = e.worst || [], i = w.findIndex(x => x.k === k);
+  if (i < 0) return '<td>' + texto + '</td>';
+  const pior = i === 0;
+  return '<td class="miss' + (pior ? ' worst' : '') + '" title="' + esc((pior ? 'Pior KPI em relação à meta · ' : 'Fora da meta · ') + w[i].det) + '">' + texto + '</td>';
+}
+function worstHtml(w) {
+  if (!w.length) return '';
+  const tip = esc('Fora da meta (do pior para o menos pior):\n' + w.map(x => '• ' + x.det).join('\n'));
+  return '<div class="kpi-worst" title="' + tip + '"><span class="wchip">' + esc(w[0].k) + ' ' + esc(w[0].txt) + '</span>' + (w.length > 1 ? '<span class="wchip more">+' + (w.length - 1) + '</span>' : '') + '</div>';
+}
+function recOf(t, m, score) {
+  const g = S.targets || {};
+  if (g.minSpend > 0 && t.s < g.minSpend) return {label:'Aguardar dados', cls:''};
+  if (g.minSpend > 0 && t.s >= g.minSpend && t.l === 0) return {label:'Pausar / revisar', cls:'pause'};
+  const bad = [g.cpl > 0 && m.cpl > g.cpl * 1.2, g.mqlRate > 0 && (m.mqlRate || 0) < g.mqlRate * .8, g.ctr > 0 && (m.ctr || 0) < g.ctr * .8, g.pageConversion > 0 && (m.conv || 0) < g.pageConversion * .8, g.connectRate > 0 && (m.connect || 0) < g.connectRate * .8].filter(Boolean).length;
+  if (score >= 80 && t.l >= 5) return {label:'Escalar', cls:'scale'};
+  if (score < 40 || bad >= 3) return {label:'Pausar / revisar', cls:'pause'};
+  if (score < 60 || bad >= 2) return {label:'Reduzir / revisar', cls:'reduce'};
+  return {label:'Manter', cls:''};
+}
+
+function statusInfo(level, id) {
+  const map = level === 'campaign' ? S.statuses.campaigns : level === 'adset' ? S.statuses.adsets : S.statuses.ads;
+  return id ? map[id] : null;
+}
+function statusView(level, id) {
+  const i = statusInfo(level, id);
+  if (!i) return S.statusState === 'loading' || S.statusState === 'idle' ? {k:'unknown', label:'Carregando...', cls:'b-unk'} : {k:'unknown', label:id ? 'Indisponível' : 'Sem ID', cls:'b-unk'};
+  if (i.status === 'PAUSED') return {k:'paused', label:'Desativado', cls:'b-off'};
+  if (i.status === 'ACTIVE' && i.effective === 'ACTIVE') return {k:'active', label:'Ativo', cls:'b-on'};
+  if (i.status === 'ACTIVE') return {k:'limited', label:'Não entregando', cls:'b-warn'};
+  return {k:'unknown', label:i.status === 'UNKNOWN' ? 'Desconhecido' : i.status, cls:'b-unk'};
+}
+function budgetView(level, id) {
+  const i = statusInfo(level, id);
+  if (!i) return {label: S.statusState === 'ready' ? '—' : 'Carregando...', editable:false};
+  if (i.dailyBudget > 0) return {label: fBRL(i.dailyBudget / 100) + ' / dia', type:'DAILY', value:i.dailyBudget / 100, editable: i.accountOk};
+  if (i.lifetimeBudget > 0) return {label: fBRL(i.lifetimeBudget / 100) + ' total', note:'Vitalício', type:'LIFETIME', value:i.lifetimeBudget / 100, editable: i.accountOk};
+  return {label: level === 'campaign' ? 'Nos conjuntos' : 'Na campanha', note: level === 'campaign' ? 'ABO' : 'CBO', editable:false};
+}
+
+const COLS = {
+  campaign: {label:'Campanha', status:true, budget:true},
+  adset: {label:'Público / Conjunto', status:true, budget:true},
+  ad: {label:'Anúncio', status:true, budget:false},
+  page: {label:'Página', status:false, budget:false}
+};
+
+function sortVal(e, key, total, level) {
+  const m = e.m;
+  return ({name: norm(e.name), status: statusView(level || S.level, e.id).label, spend: e.t.s, leads: e.t.l, cpl: m.cpl == null ? Infinity : m.cpl, mql: e.t.m,
+    mqlCost: m.mqlCost == null ? Infinity : m.mqlCost, mqlRate: m.mqlRate || 0, cpm: m.cpm || 0, ctr: m.ctr || 0, connect: m.connect || 0, conv: m.conv || 0, track: m.track || 0,
+    share: total > 0 ? e.t.s / total : 0, score: e.score, rec: e.rec.label})[key];
+}
+
+function renderTable() {
+  const cfg = COLS[S.level];
+  $('statusWrap').style.display = cfg.status ? 'flex' : 'none';
+  loadStatuses();
+  try {
+    renderCrumb();
+    renderLevelTable(S.level, 'thead', 'tbody', 'view');
+  } catch (err) {
+    // Mostra o erro real na tela (em vez de a tabela ficar vazia) para facilitar o diagnóstico.
+    $('tbody').innerHTML = '<tr><td colspan="20" class="empty">Erro ao montar a tabela: ' + esc(err && err.message ? err.message : err) + '</td></tr>';
+    if (window.console) console.error(err);
+  }
+}
+
+function renderLevelTable(level, theadId, tbodyId, viewKey) {
+  const cfg = COLS[level], hasStatus = cfg.status, hasBudget = cfg.budget;
+
+  let list = groupRows(level);
+  const total = list.reduce((a, e) => a + e.t.s, 0);
+  list.forEach(e => { e.m = metrics(e.t); e.score = scoreOf(e.t, e.m); e.rec = recOf(e.t, e.m, e.score); e.worst = worstKpis(e.t, e.m); });
+
+  const q = norm($('tableSearch').value), sf = $('statusFilter').value;
+  list = list.filter(e => {
+    if (q && norm(e.name + ' ' + e.campName + ' ' + e.adsetName).indexOf(q) < 0) return false;
+    if (hasStatus && sf !== 'all' && statusView(level, e.id).k !== sf) return false;
+    return true;
+  });
+  list.sort((a, b) => {
+    const va = sortVal(a, S.sort.key, total, level), vb = sortVal(b, S.sort.key, total, level);
+    const c = typeof va === 'string' ? va.localeCompare(vb, 'pt-BR') : va - vb;
+    return S.sort.dir === 'asc' ? c : -c;
+  });
+  S[viewKey] = list;
+
+  const arrow = k => S.sort.key === k ? '<span class="arrow">' + (S.sort.dir === 'asc' ? '▲' : '▼') + '</span>' : '';
+  const th = (k, l) => '<th class="sortable" data-sort="' + k + '">' + esc(l) + arrow(k) + '</th>';
+  $(theadId).innerHTML =
+    (hasStatus ? '<th>Ativar / Desativar</th>' : '') + th('name', cfg.label) + (level === 'ad' ? '<th>Prévia</th>' : '') + (hasStatus ? th('status', 'Status') : '') + (hasBudget ? '<th>Orçamento</th>' : '') +
+    th('score', 'Score') + th('rec', 'Ação recomendada') + th('spend', 'Investimento') + th('leads', 'Leads') + th('cpl', 'CPL') + th('mql', 'MQL') + th('mqlCost', 'Custo MQL') + th('mqlRate', 'Taxa MQL') +
+    th('cpm', 'CPM') + th('ctr', 'CTR') + th('connect', 'Connect Rate') + th('conv', 'Conv. página') + th('track', '% rastreados') + th('share', '% do investimento') + '<th>Pior KPI</th>';
+
+  const colCount = $(theadId).children.length;
+  if (!list.length) { $(tbodyId).innerHTML = '<tr><td colspan="' + colCount + '" class="empty">Nenhum resultado para os filtros selecionados.</td></tr>'; return; }
+
+  const T = sum(list.map(e => e.t)); // total das linhas exibidas
+  const Tt = {s:0, im:0, k:0, v:0, l:0, m:0, t:0, u:0}; list.forEach(e => ['s', 'im', 'k', 'v', 'l', 'm', 't', 'u'].forEach(f => Tt[f] += e.t[f]));
+  const Tm = metrics(Tt);
+  const pad = (hasStatus ? 1 : 0);
+  let html = '<tr class="total">' + (hasStatus ? '<td>—</td>' : '') + '<td>Total (' + NUM.format(list.length) + (list.length === 1 ? ' item' : ' itens') + ')</td>' + (level === 'ad' ? '<td>—</td>' : '') +
+    (hasStatus ? '<td>—</td>' : '') + (hasBudget ? '<td>—</td>' : '') + '<td>—</td><td>—</td>' +
+    '<td>' + fBRL(Tt.s) + '</td><td>' + fNUM(Tt.l) + '</td><td>' + fBRL(Tm.cpl) + '</td><td>' + fNUM(Tt.m) + '</td><td>' + fBRL(Tm.mqlCost) + '</td><td>' + fPCT(Tm.mqlRate) + '</td>' +
+    '<td>' + fBRL(Tm.cpm) + '</td><td>' + fPCT(Tm.ctr) + '</td><td>' + fPCT(Tm.connect) + '</td><td>' + fPCT(Tm.conv) + '</td><td>' + fPCT(Tm.track) + '</td><td>100,00%</td><td>—</td></tr>';
+
+  html += list.map((e, i) => {
+    let nameCell;
+    if (level === 'campaign') nameCell = '<button type="button" class="link" data-drill="campaign" data-i="' + i + '"><span>' + esc(e.name) + '</span><span class="ar">›</span></button>';
+    else if (level === 'adset') nameCell = '<button type="button" class="link" data-drill="adset" data-i="' + i + '"><span>' + esc(e.name) + '</span><span class="ar">›</span></button>';
+    else nameCell = esc(e.name);
+
+    let statusTd = '', toggleTd = '', budgetTd = '';
+    if (hasStatus) {
+      const sv = statusView(level, e.id), info = statusInfo(level, e.id);
+      statusTd = '<td><span class="badge ' + sv.cls + '">' + esc(sv.label) + '</span></td>';
+      const can = !!(e.id && info && info.accountOk && (info.status === 'ACTIVE' || info.status === 'PAUSED'));
+      const on = info && info.status === 'ACTIVE';
+      toggleTd = '<td><div class="toggle-wrap"><button type="button" class="toggle ' + (on ? 'on' : '') + '" data-act="status" data-i="' + i + '" ' + (can ? '' : 'disabled ') +
+        'aria-label="' + (on ? 'Desativar' : 'Ativar') + ' ' + esc(cfg.label.toLowerCase()) + '" title="' + (can ? (on ? 'Desativar' : 'Ativar') : (e.id ? 'Status indisponível' : 'Sem ID Meta')) + '"></button><span class="toggle-label">' + (on ? 'Ligado' : info && info.status === 'PAUSED' ? 'Desligado' : '—') + '</span></div></td>';
+    }
+    if (hasBudget) {
+      const b = budgetView(level, e.id);
+      budgetTd = '<td><div class="budget"><b>' + esc(b.label) + '</b>' + (b.note ? '<small>' + esc(b.note) + '</small>' : '') +
+        (b.editable ? '<button type="button" class="edit" data-act="budget" data-i="' + i + '" title="Alterar orçamento">✎</button>' : '') + '</div></td>';
+    }
+    const sc = e.score >= 70 ? 'good' : e.score >= 45 ? 'mid' : 'bad';
+    const prev = level === 'ad' ? '<td>' + (e.id ? '<button type="button" class="preview-btn" data-act="preview" data-i="' + i + '">Ver prévia ↗</button>' : '<span title="Sem Ad ID na aba Meta. Rode preencherIdsMeta no Apps Script.">Sem Ad ID</span>') + '</td>' : '';
+    return '<tr>' + toggleTd + '<td class="name-cell" data-tip="' + esc(e.name) + '" data-tip2="' + esc(level === 'page' ? '' : level === 'campaign' ? 'Clique para abrir os conjuntos' : level === 'adset' ? 'Clique para abrir os anúncios · Campanha: ' + e.campName : 'Campanha: ' + e.campName + ' · Conjunto: ' + e.adsetName) + '">' + nameCell + '</td>' + prev + statusTd + budgetTd +
+      '<td><span class="score ' + sc + '">' + e.score + '</span></td><td><span class="act ' + e.rec.cls + '">' + esc(e.rec.label) + '</span></td>' +
+      '<td>' + fBRL(e.t.s) + '</td><td>' + fNUM(e.t.l) + '</td>' + '<td>' + fBRL(e.m.cpl) + '</td>' + '<td>' + fNUM(e.t.m) + '</td><td>' + fBRL(e.m.mqlCost) + '</td>' + '<td>' + fPCT(e.m.mqlRate) + '</td>' + '' +
+      '<td>' + fBRL(e.m.cpm) + '</td>' + '<td>' + fPCT(e.m.ctr) + '</td>' + '' + '<td>' + fPCT(e.m.connect) + '</td>' + '' + '<td>' + fPCT(e.m.conv) + '</td>' + '<td>' + fPCT(e.m.track) + '</td><td>' + fPCT(total > 0 ? e.t.s / total : 0) + '</td>' + gargaloCell(e) + '</tr>';
+  }).join('');
+  $(tbodyId).innerHTML = html;
+}
+
+function renderCrumb() {
+  const el = $('crumb');
+  const ativo = (S.level === 'adset' || S.level === 'ad') && (S.drill.campName || S.drill.adsetName);
+  if (!ativo) { el.hidden = true; el.innerHTML = ''; return; }
+  const chip = (rot, nome, acao) => '<span class="sel-chip"><span>' + rot + ': <b>' + esc(nome) + '</b></span><button type="button" data-crumb="' + acao + '" aria-label="Remover filtro de ' + rot.toLowerCase() + '" title="Remover">✕</button></span>';
+  let c = '<span class="sel-label">Mostrando apenas:</span>';
+  if (S.drill.campName) c += chip('Campanha', S.drill.campName, 'clearcamp');
+  if (S.drill.adsetName && S.level === 'ad') c += chip('Conjunto', S.drill.adsetName, 'clearadset');
+  el.innerHTML = c; el.hidden = false;
+}
+function setLevel(level, keepDrill) {
+  S.level = level;
+  if (!keepDrill) S.drill = {camp:'', campName:'', adset:'', adsetName:''};
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.level === level));
+  $('tableSearch').value = '';
+  $('detailSub').textContent = level === 'page' ? 'Compare as páginas no período selecionado' : 'Compare a performance por ' + COLS[level].label.toLowerCase();
+  renderTable();
+}
+
+/* ================= decisão ================= */
+function renderDecision() {
+  const t = sum(S.filtered), m = metrics(t), g = S.targets || {};
+  const pr = prevRange(), pv = pr ? sum(S.rows.filter(r => r.d >= pr.s && r.d <= pr.e)) : null, pm = pv ? metrics(pv) : null;
+  const stages = [['Impressão → Clique', m.ctr], ['Clique → Visualização da página', m.connect], ['Visualização → Lead', m.conv], ['Lead → MQL', m.mqlRate]].filter(s => s[1] != null);
+  const gargalo = stages.length ? stages.slice().sort((a, b) => a[1] - b[1])[0] : null;
+  $('summary').innerHTML = 'No período foram <strong>' + fNUM(t.l) + ' leads</strong> (' + fNUM(t.m) + ' MQL) com <strong>' + fBRL(t.s) + '</strong> investidos; CPL de <strong>' + fBRL(m.cpl) + '</strong>' +
+    (m.mqlCost != null ? ' e custo por MQL de <strong>' + fBRL(m.mqlCost) + '</strong>' : '') + '. ' +
+    (gargalo ? 'A etapa mais fraca do funil é <strong>' + esc(gargalo[0]) + '</strong> (' + fPCT(gargalo[1]) + ').' : '');
+
+  const camps = groupRows('campaign').map(e => ({e, m: metrics(e.t)}));
+  const best = camps.filter(x => x.e.t.l > 0 && x.m.cpl != null).sort((a, b) => a.m.cpl - b.m.cpl)[0];
+  const worst = camps.filter(x => x.e.t.s > 0 && x.m.cpl != null).sort((a, b) => b.m.cpl - a.m.cpl)[0];
+  const pill = (txt, cls) => '<span class="pill ' + cls + '">' + txt + '</span>';
+  $('pills').innerHTML = [
+    best ? pill('Melhor CPL: ' + esc(best.e.name) + ' · ' + fBRL(best.m.cpl), 'good') : '',
+    worst && worst !== best ? pill('Maior CPL: ' + esc(worst.e.name) + ' · ' + fBRL(worst.m.cpl), 'bad') : '',
+    pill('CTR: ' + fPCT(m.ctr) + (g.ctr ? ' · meta ' + fPCT(g.ctr) : ''), g.ctr ? ((m.ctr || 0) < g.ctr ? 'bad' : 'good') : ''),
+    pill('Taxa MQL: ' + fPCT(m.mqlRate) + (g.mqlRate ? ' · meta ' + fPCT(g.mqlRate) : ''), g.mqlRate ? ((m.mqlRate || 0) < g.mqlRate ? 'bad' : 'good') : '')
+  ].join('');
+
+  const al = [];
+  const sp = camps.map(x => x.e.t.s).filter(v => v > 0).sort((a, b) => a - b), med = sp.length ? sp[Math.floor(sp.length / 2)] : 0;
+  camps.forEach(x => { if (x.e.t.l === 0 && x.e.t.s >= med && med > 0) al.push({c:'critical', t: esc(x.e.name) + ' gastou ' + fBRL(x.e.t.s) + ' sem lead.'}); });
+  if (pm && pm.cpl && m.cpl && (m.cpl - pm.cpl) / pm.cpl > .15) al.push({c:'critical', t:'CPL subiu ' + (((m.cpl - pm.cpl) / pm.cpl) * 100).toFixed(1).replace('.', ',') + '% versus o período anterior.'});
+  if (pm && pm.ctr && m.ctr && (m.ctr - pm.ctr) / pm.ctr < -.15) al.push({c:'critical', t:'CTR caiu ' + (Math.abs((m.ctr - pm.ctr) / pm.ctr) * 100).toFixed(1).replace('.', ',') + '% versus o período anterior.'});
+  if (g.cpl && m.cpl && m.cpl > g.cpl) al.push({c:'critical', t:'CPL atual (' + fBRL(m.cpl) + ') acima da meta (' + fBRL(g.cpl) + ').'});
+  if (g.mqlRate && (m.mqlRate || 0) < g.mqlRate) al.push({c:'critical', t:'Taxa de MQL (' + fPCT(m.mqlRate) + ') abaixo da meta (' + fPCT(g.mqlRate) + ').'});
+  if (g.pageConversion && (m.conv || 0) < g.pageConversion) al.push({c:'critical', t:'Conversão da página (' + fPCT(m.conv) + ') abaixo da meta (' + fPCT(g.pageConversion) + ').'});
+  if (best) al.push({c:'good', t:'Oportunidade: ' + esc(best.e.name) + ' tem o menor CPL do período.'});
+  if (!al.length) al.push({c:'good', t:'Nenhum alerta crítico com os dados do período.'});
+  $('alerts').innerHTML = al.slice(0, 6).map(a => '<div class="alert ' + a.c + '"><i></i><span>' + a.t + '</span></div>').join('');
+}
+
+function renderDiag() {
+  const d = S.diagnostics; if (!d) return;
+  const L = d.leads, M = d.match;
+  const li = [
+    'Fonte de MQL: ' + d.mqlRegra + '.',
+    'Meta: ' + NUM.format(d.metaRows) + ' registros (sem página: ' + NUM.format(d.metaSemPagina) + '; sem Ad ID: ' + NUM.format(d.metaSemId) + ').',
+    'Leads de base: ' + NUM.format(d.baseLeads || 0) + ' (' + NUM.format(d.baseMql || 0) + ' MQL) · origens contadas: ' + (d.baseOrigens || '—') + ' · ' + NUM.format(d.baseDuplicados || 0) + ' repetidos removidos.',
+    'Inscritos: ' + NUM.format(L.linhas) + ' linhas lidas · ' + NUM.format(d.leadsUnicos) + ' leads contados (' + NUM.format(d.pessoasUnicas || 0) + ' pessoas únicas) · ' + NUM.format(L.duplicados) + ' repetidos removidos.',
+    'Contagem de leads: ' + (d.dedupModo === 'email' ? 'cada e-mail conta 1x no total (fica na 1ª campanha em que se inscreveu).' : 'cada e-mail conta 1x por campanha (quem se inscreve em outra campanha também aparece nela).'),
+    'Ignorados: ' + NUM.format(L.semEmail) + ' sem e-mail válido, ' + NUM.format(L.semData) + ' sem data, ' + NUM.format(L.antesDoInicio) + ' antes do início, ' + NUM.format(L.foraDaCampanha) + ' de outras campanhas · ' + NUM.format(L.semCampanha || 0) + ' sem campanha informada (contam como não rastreados).',
+    'Cruzamento Meta x inscrito: ' + NUM.format(M.anuncio) + ' por anúncio · ' + NUM.format(M.conjunto) + ' por conjunto · ' + NUM.format(M.campanha) + ' por campanha · ' + NUM.format(M.semMatch) + ' sem correspondência.',
+    d.semGasto ? ('Estrutura da campanha (Meta): ' + (d.semGasto.erro ? (d.semGasto.erro === 'desligado' ? 'desligada.' : 'não carregada — ' + d.semGasto.erro) : NUM.format(d.semGasto.adsets) + ' públicos e ' + NUM.format(d.semGasto.ads) + ' anúncios sem gasto incluídos na tabela.')) : '',
+    'Cruzamento exige ID único ou nome idêntico (ignorando maiúsculas/acentos). Anúncios com nome repetido em IDs diferentes caem para o nível acima.'
+  ];
+  $('diag').innerHTML = li.filter(Boolean).map(x => '<li>' + esc(x) + '</li>').join('');
+}
+
+/* ================= status Meta ================= */
+/* Status/orçamento: busca só o que está na tela (nível atual + campanha/público selecionados) e guarda o último valor no navegador
+   para aparecer na hora enquanto a Meta responde. */
+const STATUS_LS = 'vita_status_cache_v1';
+try { const c = JSON.parse(localStorage.getItem(STATUS_LS) || 'null'); if (c && c.s && Date.now() - c.t < 86400000) S.statuses = c.s; } catch (e) {}
+S.fresh = {ads:{}, adsets:{}, campaigns:{}};
+function saveStatusCache() { try { localStorage.setItem(STATUS_LS, JSON.stringify({t: Date.now(), s: S.statuses})); } catch (e) {} }
+function resetStatusFresh() { S.fresh = {ads:{}, adsets:{}, campaigns:{}}; if (S.statusState !== 'loading') S.statusState = 'idle'; }
+async function loadStatuses() {
+  if (S.statusState === 'loading' || S.statusState === 'error') return;
+  const ids = {ads:[], adsets:[], campaigns:[]};
+  const add = (k, v) => { if (/^\d+$/.test(v || '') && !S.fresh[k][v] && ids[k].indexOf(v) < 0) ids[k].push(v); };
+  const lvl = S.level;
+  (S.filtered.length ? S.filtered : S.rows).forEach(r => {
+    if (lvl === 'campaign') { add('campaigns', r.ci); return; }
+    if (lvl !== 'adset' && lvl !== 'ad') return;
+    if (S.drill.camp && kCamp(r) !== S.drill.camp) return;
+    if (lvl === 'ad' && S.drill.adset && kSet(r) !== S.drill.adset) return;
+    if (lvl === 'adset') add('adsets', r.ai); else add('ads', r.ni);
+  });
+  if (!ids.ads.length && !ids.adsets.length && !ids.campaigns.length) { if (S.statusState === 'idle') S.statusState = 'ready'; return; }
+  S.statusState = 'loading';
+  try {
+    const r = await rpc('getEntityStatuses', ids);
+    ['ads', 'adsets', 'campaigns'].forEach(k => { Object.assign(S.statuses[k], r[k] || {}); ids[k].forEach(id => { S.fresh[k][id] = true; }); });
+    S.statusState = 'ready';
+    saveStatusCache();
+  } catch (e) { S.statusState = 'error'; notice([e.message], true); }
+  renderTable();
+}
+
+/* ================= ações protegidas ================= */
+function requireAuth(fn) { if (S.token && S.user) fn(); else openLogin(); }
+function openLogin() { alert('Sua conta (' + G.email + ') só visualiza. Para alterar campanhas, peça acesso à coordenação.'); }
+function closeLogin() { $('loginModal').hidden = true; }
+function refreshAuthUi() {
+  const on = !!(S.token && S.user);
+  $('authBtn').textContent = (G.email ? G.email.split('@')[0] + ' · ' : '') + 'Sair';
+  $('authBtn').classList.toggle('ok', on);
+  $('importBtn').hidden = !on;
+  if (on) loadHistory();
+}
+function login(e) { e.preventDefault(); }
+function logout() {
+  chamar({ acao: 'sair', acesso: G.token }).catch(() => {});
+  esquecerConta('');
+}
+function mostrarGate(msg) {
+  $('loading').hidden = true;
+  const g = $('gate'); g.hidden = false; g.style.display = 'flex'; $('gateErr').textContent = msg || '';
+  const desenhar = () => {
+    google.accounts.id.initialize({ client_id: CLIENT_ID, hd: '4blue.com.br', callback: entrarGoogle, ux_mode: 'popup' });
+    google.accounts.id.renderButton($('botaoGoogle'), { theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', locale: 'pt-BR' });
+  };
+  if (window.google && google.accounts) return desenhar();
+  const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = desenhar; document.head.appendChild(s);
+}
+function entrarGoogle(resp) {
+  $('gateErr').textContent = 'Entrando...';
+  chamar({ acao: 'login', credential: resp.credential }).then(r => {
+    if (!r.ok) { $('gateErr').textContent = r.erro; return; }
+    G = { token: r.token, email: r.email, nome: r.nome, admin: r.admin };
+    try { sessionStorage.setItem('wpe_conta', JSON.stringify(G)); } catch (x) {}
+    abrirPainel();
+  }).catch(() => { $('gateErr').textContent = 'Não consegui falar com o servidor. Tente de novo.'; });
+}
+function esquecerConta(msg) {
+  try { sessionStorage.removeItem('wpe_conta'); } catch (x) {}
+  if (!G.token) return;
+  G = { token: '', email: '', nome: '', admin: false }; S.token = ''; S.user = '';
+  if (msg) mostrarGate(msg); else location.reload();
+}
+function abrirPainel() {
+  const g = $('gate'); g.hidden = true; g.style.display = 'none';
+  S.token = G.admin ? G.token : ''; S.user = G.admin ? G.email : '';
+  refreshAuthUi(); setView('sales'); loadSales();
+}
+function iniciarAcesso() {
+  try { G = Object.assign(G, JSON.parse(sessionStorage.getItem('wpe_conta') || '{}')); } catch (x) {}
+  if (G.token) abrirPainel(); else mostrarGate('');
+
+}
+async function loadHistory() {
+  const body = $('historyBody'); if (!S.token) return;
+  body.innerHTML = '<tr><td colspan="6" class="empty">Carregando histórico...</td></tr>';
+  try {
+    const rows = await rpc('getAuditLog', S.token);
+    body.innerHTML = rows.length ? rows.map(r => '<tr><td>' + esc(r.timestamp) + '</td><td>' + esc(r.user) + '</td><td>' + esc(r.entity) + '</td><td>' + esc(r.action) + '</td><td>' + esc(r.before) + '</td><td>' + esc(r.after) + '</td></tr>').join('') : '<tr><td colspan="6" class="empty">Nenhuma alteração registrada ainda.</td></tr>';
+  } catch (e) { body.innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message) + '</td></tr>'; }
+}
+
+const TYPE = {campaign:'campaign', adset:'adset', ad:'ad'};
+const TYPE_LABEL = {campaign:'campanha', adset:'conjunto/público', ad:'anúncio'};
+function afterWrite() { S.statusState = 'idle'; resetStatusFresh(); renderTable(); loadHistory(); }
+
+function toggleStatus(e, level) {
+  level = level || S.level;
+  const info = statusInfo(level, e.id); if (!info) return;
+  const next = info.status === 'ACTIVE' ? 'PAUSED' : 'ACTIVE';
+  if (!confirm('Deseja realmente ' + (next === 'PAUSED' ? 'desativar' : 'ativar') + ' esta ' + TYPE_LABEL[level] + '?\n\n' + e.name)) return;
+  rpc('setEntityStatus', TYPE[level], e.id, next, S.token).then(afterWrite).catch(err => { notice([err.message], true); renderTable(); });
+}
+function editBudget(e, level) {
+  level = level || S.level;
+  const b = budgetView(level, e.id); if (!b.editable) return;
+  const txt = prompt('Novo orçamento ' + (b.type === 'DAILY' ? 'diário' : 'vitalício') + ' em R$ para:\n' + e.name, b.value.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}));
+  if (txt === null) return;
+  let t = txt.trim().replace(/R\$|\s/g, ''); if (t.indexOf(',') > -1) t = t.replace(/\./g, '').replace(',', '.');
+  const v = Number(t);
+  if (!isFinite(v) || v < 1) { alert('Informe um valor de pelo menos R$ 1,00.'); return; }
+  if (!confirm('Confirmar novo orçamento ' + (b.type === 'DAILY' ? 'diário' : 'vitalício') + ' de ' + fBRL(v) + '?')) return;
+  rpc('setEntityBudget', TYPE[level], e.id, v, b.type, S.token).then(afterWrite).catch(err => { notice([err.message], true); renderTable(); });
+}
+
+/* ================= prévia ================= */
+function igOk(u) { return /^https:\/\/([a-z0-9-]+\.)*(instagram|facebook)\.com\//i.test(u || ''); }
+function openPreview(e) {
+  const direto = S.links[e.id];
+  if (igOk(direto)) { window.open(direto, '_blank', 'noopener'); return; }
+  // Sem link salvo: abre a aba já no clique (evita bloqueio de pop-up) e redireciona quando a Meta responder.
+  const w = window.open('', '_blank');
+  if (w) { try { w.document.write('<p style="font-family:sans-serif;padding:24px">Abrindo prévia do anúncio…</p>'); } catch (x) {} }
+  rpc('getAdPreview', e.id, 'INSTAGRAM_STANDARD').then(p => {
+    const u = igOk(p.permalink) ? p.permalink : igOk(p.src) ? p.src : '';
+    if (u && w) { w.location.href = u; }
+    else { if (w) w.close(); notice(['Não foi possível abrir a prévia deste anúncio.' + (p.error ? ' ' + p.error : '')], true); }
+  }).catch(err => { if (w) w.close(); notice(['Prévia: ' + err.message], true); });
+}
+
+/* ================= metas ================= */
+function openGoals() {
+  requireAuth(() => {
+    const t = S.targets || {}, p = v => v ? Number((v * 100).toFixed(4)) : '';
+    $('gCpl').value = t.cpl || ''; $('gMql').value = p(t.mqlRate); $('gCtr').value = p(t.ctr); $('gConv').value = p(t.pageConversion); $('gConn').value = p(t.connectRate); $('gMin').value = t.minSpend || '';
+    $('goalErr').textContent = ''; $('goalModal').hidden = false;
+  });
+}
+async function saveGoals() {
+  const n = id => Number($(id).value || 0), b = $('goalSave');
+  const payload = {cpl:n('gCpl'), mqlRate:n('gMql') / 100, ctr:n('gCtr') / 100, pageConversion:n('gConv') / 100, connectRate:n('gConn') / 100, minSpend:n('gMin')};
+  b.disabled = true; b.textContent = 'Salvando...';
+  try { S.targets = await rpc('saveTargets', payload, S.token); $('goalModal').hidden = true; renderTable(); renderDecision(); }
+  catch (e) { $('goalErr').textContent = e.message; }
+  finally { b.disabled = false; b.textContent = 'Salvar metas'; }
+}
+
+/* ================= importação Meta ================= */
+async function importMeta() {
+  const box = $('importStatus'), btn = $('importBtn'); box.hidden = false; box.textContent = 'Importando últimos 7 dias do Meta Ads. Aguarde...'; btn.disabled = true;
+  try {
+    const r = await rpc('syncMetaAdsSheet', S.token);
+    box.textContent = 'Meta importado: ' + r.period.since + ' a ' + r.period.until + ' · ' + NUM.format(r.importedRows) + ' registros.' + (r.hasMore ? ' Houve limite de tempo; clique novamente.' : '');
+    await load(true);
+  } catch (e) { box.textContent = 'Falha na importação: ' + e.message; }
+  finally { btn.disabled = false; }
+}
+
+/* ================= eventos ================= */
+function setSidebar(colapsada) {
+  document.body.classList.toggle('side-collapsed', colapsada);
+  const b = $('sideToggle');
+  b.textContent = colapsada ? '»' : '«';
+  b.setAttribute('aria-expanded', String(!colapsada));
+  b.setAttribute('aria-label', colapsada ? 'Expandir menu' : 'Recolher menu');
+  b.title = colapsada ? 'Expandir menu' : 'Recolher menu';
+  try { localStorage.setItem('vita_side_collapsed', colapsada ? '1' : '0'); } catch (e) {}
+  setTimeout(() => { if (S.chart) S.chart.resize(); }, 250);
+}
+function bind() {
+  $('sideToggle').onclick = () => setSidebar(!document.body.classList.contains('side-collapsed'));
+  try { if (localStorage.getItem('vita_side_collapsed') === '1') setSidebar(true); } catch (e) {}
+  ['since', 'until', 'pageFilter'].forEach(id => $(id).addEventListener('change', () => { if (id === 'pageFilter') fillCascade(true); applyFilters(); }));
+  $('campSearch').addEventListener('input', () => { S.drill = {camp:'', campName:'', adset:'', adsetName:''}; fillCascade(false); applyFilters(); });
+  $('adsetFilter').addEventListener('change', () => { $('adFilter').value = ''; fillCascade(true); applyFilters(); });
+  $('adFilter').addEventListener('change', applyFilters);
+  /* Tooltip com o nome completo, depois de 0,6 s com o mouse parado sobre o nome */
+  (function () {
+    const tip = document.createElement('div'); tip.id = 'nameTip'; document.body.appendChild(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); timer = null; cur = null; tip.classList.remove('on'); };
+    document.addEventListener('mouseover', ev => {
+      const td = ev.target.closest && ev.target.closest('td.name-cell[data-tip]');
+      if (td === cur) return;
+      hide();
+      if (!td) return;
+      cur = td;
+      timer = setTimeout(() => {
+        tip.innerHTML = esc(td.dataset.tip) + (td.dataset.tip2 ? '<small>' + esc(td.dataset.tip2) + '</small>' : '');
+        const r = td.getBoundingClientRect();
+        tip.style.left = Math.max(8, Math.min(r.left, innerWidth - 540)) + 'px';
+        tip.style.top = (r.bottom + 6) + 'px';
+        tip.classList.add('on');
+      }, 600);
+    });
+    document.addEventListener('mouseleave', hide);
+    document.addEventListener('scroll', hide, true);
+    document.addEventListener('click', hide, true);
+  })();
+  $('resetBtn').onclick = () => {
+    ['campSearch', 'tableSearch'].forEach(id => $(id).value = ''); $('pageFilter').value = ''; $('statusFilter').value = 'all';
+    const days = S.rows.map(r => r.d).sort(); $('since').value = days[0] || ''; $('until').value = days[days.length - 1] || '';
+    fillCascade(false); setLevel('campaign'); applyFilters();
+  };
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    const l = b.dataset.level;
+    if (l === 'campaign' || l === 'page') setLevel(l, false);
+    else { if (l === 'adset') { S.drill.adset = ''; S.drill.adsetName = ''; } setLevel(l, true); }
+  });
+  $('tableSearch').addEventListener('input', renderTable); $('statusFilter').addEventListener('change', renderTable);
+  ['thead'].forEach(id => $(id).addEventListener('click', ev => {
+    const th = ev.target.closest('th[data-sort]'); if (!th) return;
+    const k = th.dataset.sort; S.sort = S.sort.key === k ? {key:k, dir:S.sort.dir === 'asc' ? 'desc' : 'asc'} : {key:k, dir:(k === 'name' || k === 'status') ? 'asc' : 'desc'};
+    renderTable();
+  }));
+  $('crumb').addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-crumb]'); if (!b) return;
+    if (b.dataset.crumb === 'clearcamp') S.drill = {camp:'', campName:'', adset:'', adsetName:''};
+    else { S.drill.adset = ''; S.drill.adsetName = ''; }
+    renderTable();
+  });
+  [['tbody', 'view', null]].forEach(([id, viewKey, fixo]) => $(id).addEventListener('click', ev => {
+    const el = ev.target.closest('[data-i]'); if (!el) return;
+    const e = (S[viewKey] || [])[Number(el.dataset.i)]; if (!e) return;
+    const level = fixo || S.level;
+    if (el.dataset.drill === 'campaign') { S.drill = {camp:e.campKey, campName:e.campName, adset:'', adsetName:''}; setLevel('adset', true); return; }
+    if (el.dataset.drill === 'adset') { S.drill = {camp:e.campKey, campName:e.campName, adset:e.adsetKey, adsetName:e.adsetName}; setLevel('ad', true); return; }
+    const act = el.dataset.act;
+    if (act === 'preview') openPreview(e);
+    else if (act === 'status') requireAuth(() => toggleStatus(e, level));
+    else if (act === 'budget') requireAuth(() => editBudget(e, level));
+  }));
+  $('authBtn').onclick = logout;
+  $('loginForm').addEventListener('submit', login); $('loginCancel').onclick = closeLogin;
+  $('loginModal').addEventListener('click', e => { if (e.target === $('loginModal')) closeLogin(); });
+  $('goalsBtn').onclick = openGoals; $('goalCancel').onclick = () => $('goalModal').hidden = true; $('goalSave').onclick = saveGoals;
+  $('goalModal').addEventListener('click', e => { if (e.target === $('goalModal')) $('goalModal').hidden = true; });
+  $('importBtn').onclick = () => requireAuth(importMeta);
+  document.querySelectorAll('.nav button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    const el = $(b.dataset.target); if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    if (b.dataset.target === 'history' && S.token) loadHistory();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('goalModal').hidden) $('goalModal').hidden = true; else if (!$('loginModal').hidden) closeLogin();
+  });
+}
+
+/* ==========================================================================
+ * VENDAS — bloco independente. Não altera nenhuma variável, função ou filtro
+ * da parte de leads. Dados vêm de getSalesData (chamada própria), datas próprias.
+ * ========================================================================== */
+const VS = {
+  rows: [], orig: [], diag: null, cfg: null, err: '', links: {}, syncedAt: '', busy: false,
+  level: 'campaign', drill: {camp:'', campName:'', adset:'', adsetName:''}, sort: {key:'receita', dir:'desc'},
+  view: [], chart: null, state: 'idle', fresh: {ads:{}, adsets:{}, campaigns:{}}, autoSince: '', autoUntil: ''
+};
+/* Origens pelo SCK: vêm do servidor (config.origens); a lista abaixo só vale se o servidor não mandar. "outros" fica sempre por último. */
+const V_CORES = ['#087ff5', '#20c875', '#ffb020', '#b07cff', '#ff7f8b', '#2dd4bf', '#f472b6', '#a3e635'];
+const V_ORIG_PADRAO = [['ads', 'Anúncios'], ['base', 'Base'], ['branding', 'Branding'], ['comercial', 'Comercial']];
+function vOrig() {
+  const lista = VS.cfg && VS.cfg.origens && VS.cfg.origens.length ? VS.cfg.origens.map(o => [o.k, o.label]) : V_ORIG_PADRAO;
+  return lista.map(([k, l], i) => [k, l, V_CORES[i % V_CORES.length]]).concat([['outros', 'Sem SCK / outros', '#72757e']]);
+}
+const V_COLS = {campaign: {label:'Campanha', budget:true}, adset: {label:'Público / Conjunto', budget:true}, ad: {label:'Anúncio', budget:false}};
+const fX = v => v == null ? '—' : v.toFixed(2).replace('.', ',') + 'x';
+const vEmptyDrill = () => ({camp:'', campName:'', adset:'', adsetName:''});
+const vIn = (r, de, ate) => (!de || r.d >= de) && (!ate || r.d <= ate);
+const vRange = () => ({de: $('vSince').value, ate: $('vUntil').value});
+
+function vNotice(msgs, error) {
+  const b = $('vNotice'); b.classList.toggle('error', !!error); b.hidden = !msgs.length;
+  b.innerHTML = msgs.length ? '<ul>' + msgs.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '';
+}
+async function loadSales() {
+  if (VS.busy) return;
+  VS.busy = true;
+  try {
+    const d = await rpc('getSalesData');
+    VS.err = d && d.erro ? d.erro : '';
+    VS.rows = d.rows || []; VS.orig = d.origens || []; VS.arena = d.arena || null; VS.diag = d.diag || null; VS.cfg = d.config || null;
+    VS.links = d.links || {}; VS.syncedAt = d.metaSyncedAt || '';
+    VS.fresh = {ads:{}, adsets:{}, campaigns:{}}; if (VS.state !== 'loading') VS.state = 'idle';
+    vSetupDates(); renderSales();
+  } catch (e) {
+    VS.err = e.message; renderSales();
+  } finally { VS.busy = false; $('loading').hidden = true; }
+}
+function vSetupDates() {
+  const days = VS.rows.map(r => r.d).concat(VS.orig.map(r => r.d)).filter(Boolean).sort();
+  if (!days.length) return;
+  const min = days[0], max = days[days.length - 1];
+  $('vSince').min = $('vUntil').min = min; $('vSince').max = $('vUntil').max = max;
+  if (!$('vSince').value || $('vSince').value === VS.autoSince) $('vSince').value = min;
+  if (!$('vUntil').value || $('vUntil').value === VS.autoUntil) $('vUntil').value = max;
+  VS.autoSince = min; VS.autoUntil = max;
+}
+function vPrevRange() {
+  const a = $('vSince').value, b = $('vUntil').value; if (!a || !b) return null;
+  const A = new Date(a + 'T12:00:00Z'), B = new Date(b + 'T12:00:00Z');
+  const n = Math.round((B - A) / 86400000) + 1;
+  const e = new Date(A.getTime() - 86400000), s = new Date(e.getTime() - (n - 1) * 86400000);
+  return {s: s.toISOString().slice(0, 10), e: e.toISOString().slice(0, 10)};
+}
+function vSum(rows) {
+  const t = {s:0, im:0, k:0, v:0, ic:0, vn:0, vr:0, rn:0, rr:0, un:0, ur:0};
+  rows.forEach(r => { for (const f in t) t[f] += r[f] || 0; });
+  return t;
+}
+function vSumOrig(de, ate) {
+  const o = {}; V_ORIG_PADRAO.concat(vOrig()).forEach(([k]) => { o[k] = {n:0, r:0, rn:0, rr:0, bk:0, bg:0, rb:0}; });
+  VS.orig.forEach(x => { if (!vIn(x, de, ate)) return; const y = o[x.o] || o.outros; for (const f of ['n', 'r', 'rn', 'rr', 'bk', 'bg', 'rb']) y[f] += x[f] || 0; });
+  return o;
+}
+function vTot(o) {
+  const t = {n:0, r:0, rn:0, rr:0, bk:0, bg:0, rb:0};
+  vOrig().forEach(([k]) => { for (const f in t) t[f] += o[k][f] || 0; });
+  return t;
+}
+function vMetrics(t) {
+  return {roas: div(t.vr, t.s), cpa: div(t.s, t.vn), ticket: div(t.vr, t.vn), cpm: t.im > 0 ? t.s / t.im * 1000 : null, ctr: div(t.k, t.im), connect: div(t.v, t.k), conv: div(t.vn, t.v),
+    pageCk: div(t.ic, t.v), ckVenda: div(t.vn, t.ic), custoCk: div(t.s, t.ic)};
+}
+function vKpiCards(items) {
+  return items.map(([label, value, foot, cls, cur, prev, inv, tip]) => {
+    let d = '<span class="kpi-delta">Sem comparativo</span>';
+    if (cur != null && prev) {
+      const v = (cur - prev) / Math.abs(prev), good = inv ? v < 0 : v > 0;
+      d = '<span class="kpi-delta ' + (Math.abs(v) < .005 ? '' : good ? 'good' : 'bad') + '">' + (v > 0 ? '↑ ' : v < 0 ? '↓ ' : '• ') + Math.abs(v * 100).toFixed(1).replace('.', ',') + '% vs período anterior</span>';
+    }
+    return '<div class="kpi"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><div class="kpi-label">' + esc(label) + '</div><div class="kpi-value ' + cls + '">' + esc(value) + '</div><div class="kpi-footer">' + esc(foot) + '</div>' + d + '</div>';
+  }).join('');
+}
+
+function renderSales() { vRenderTop(); vRenderTable(); vRenderDiag(); }
+
+function vRenderTop() {
+  const msgs = [], dg = VS.diag;
+  if (VS.err) msgs.push('Vendas: ' + VS.err);
+  if (dg && dg.filaErros) msgs.push(NUM.format(dg.filaErros) + ' eventos da Hotmart com erro na aba HOTMART_FILA (veja a coluna Erro).');
+  if (dg && dg.filaPendentes > 30) msgs.push(NUM.format(dg.filaPendentes) + ' eventos da Hotmart ainda na fila: confira se o gatilho processarFilaHotmart está ativo.');
+  vNotice(msgs, !!VS.err);
+  if (VS.cfg) $('vSub').textContent = 'Produto Hotmart: ' + VS.cfg.produto + ' · campanha Meta: ' + VS.cfg.filtro + (VS.syncedAt ? ' · Meta vendas atualizado em ' + new Date(VS.syncedAt).toLocaleString('pt-BR') : '') + '. Filtro de data próprio; não altera os números de leads.';
+
+  const {de, ate} = vRange(), pr = vPrevRange();
+  const t = vSum(VS.rows.filter(r => vIn(r, de, ate))), o = vSumOrig(de, ate), T = vTot(o);
+  const pt = pr ? vSum(VS.rows.filter(r => vIn(r, pr.s, pr.e))) : null, po = pr ? vSumOrig(pr.s, pr.e) : null, PT = po ? vTot(po) : null;
+  const roas = div(o.ads.r, t.s), proas = pt && po ? div(po.ads.r, pt.s) : null;
+  const cpa = div(t.s, o.ads.n), pcpa = pt && po ? div(pt.s, po.ads.n) : null;
+  const sck = (VS.cfg && VS.cfg.sck) || {};
+  $('vKpis').innerHTML = vKpiCards([
+    ['Faturamento', fBRL(T.r), 'Ingressos + order bumps (' + fBRL(T.rb) + ' de bumps)' + (o.outros.n ? ' · inclui ' + fNUM(o.outros.n) + ' sem SCK reconhecido' : ''), 'money', T.r, PT && PT.r, false, 'Soma do valor da compra (Hotmart) das transações aprovadas ou completas, incluindo os order bumps (Kit e Gravação). Reembolso e chargeback ficam fora.'],
+    ['Vendas', fNUM(T.n), 'Aprovadas ou completas', '', T.n, PT && PT.n, false],
+    ['Ticket médio', fBRL(div(T.r, T.n)), 'Faturamento (com bumps) ÷ vendas', '', div(T.r, T.n), PT && div(PT.r, PT.n), false],
+    ['Investimento', fBRL(t.s), 'Campanha de vendas no Meta', 'accent', t.s, pt && pt.s, true],
+    ['ROAS', fX(roas), 'Faturamento de anúncios ÷ investimento', 'accent', roas, proas, false, 'Só as vendas com SCK de anúncio entram no ROAS. Base e branding não usam a verba do Meta.'],
+    ['CPA', fBRL(cpa), 'Investimento ÷ vendas de anúncio', '', cpa, pcpa, true],
+    ['Vendas anúncios', fNUM(o.ads.n), fBRL(o.ads.r) + (t.un ? ' · ' + fNUM(t.un) + ' sem rastreio' : ''), '', o.ads.n, po && po.ads.n, false, 'SCK: ' + (sck.ads || '—')],
+    ['Vendas base', fNUM(o.base.n), fBRL(o.base.r), '', o.base.n, po && po.base.n, false, 'SCK: ' + (sck.base || '—')],
+    ['Conversão order bump', fPCT(div(T.bk + T.bg, T.n)), 'Kit ' + fNUM(T.bk) + ' (' + fPCT(div(T.bk, T.n)) + ') · Gravação ' + fNUM(T.bg) + ' (' + fPCT(div(T.bg, T.n)) + ')', '', div(T.bk + T.bg, T.n), PT && div(PT.bk + PT.bg, PT.n), false, 'Order bumps aprovados ÷ vendas do ingresso. Kit de Ferramentas: produto 3833897. Gravação Vitalícia: produto 6828411. Faturamento de bumps: ' + fBRL(T.rb) + '.'],
+    ['Reembolsos', fNUM(T.rn), fBRL(T.rr) + ' · reembolso e chargeback', '', T.rn, PT && PT.rn, true]
+  ]);
+  vRenderOrigens(o, T);
+  vRenderFunnel(t, o, roas);
+  vRenderChart(de, ate);
+}
+
+/* Funil da campanha de vendas: Meta (impressões, cliques, visualizações) até as vendas com SCK de anúncio. Segue as datas de Vendas. */
+function vRenderFunnel(t, o, roas) {
+  const st = [['Impressões', t.im, 'Topo do funil'], ['Cliques no link', t.k, 'CTR'], ['Visualização de página', t.v, 'Connect Rate'],
+    ['Checkout iniciado', t.ic, 'Aproveitamento: página → checkout'], ['Vendas (anúncios)', o.ads.n, 'Aproveitamento: checkout → venda']];
+  const widths = [100, 90, 80, 70, 60];
+  $('vFunnel').innerHTML = st.map((s, i) => {
+    let h = '<div class="stage" style="width:' + widths[i] + '%"><div><b>' + esc(s[0]) + '</b><small>' + esc(s[2]) + '</small></div><div class="v">' + fNUM(s[1]) + '</div></div>';
+    if (i < st.length - 1) h += '<div class="conn"><span>↓</span><i>' + fPCT(div(st[i + 1][1], s[1]) || 0) + '</i></div>';
+    return h;
+  }).join('');
+  $('vFunnelFoot').innerHTML = 'Faturamento de anúncios <b>' + esc(fBRL(o.ads.r)) + '</b> · ROAS <b>' + esc(fX(roas)) + '</b> · CPA <b>' + esc(fBRL(div(t.s, o.ads.n))) + '</b> · Custo por checkout <b>' + esc(fBRL(div(t.s, t.ic))) + '</b>' +
+    '<br>Página → venda (direto): <b>' + esc(fPCT(div(o.ads.n, t.v))) + '</b>' + (t.ic ? '' : '<br><span style="color:var(--yellow)">Sem checkouts no período: confira se o pixel dispara InitiateCheckout no checkout da Hotmart.</span>');
+}
+
+/* Tabela de vendas por origem (SCK) no período filtrado. */
+function vRenderOrigens(o, T) {
+  const sckDe = {}; ((VS.cfg && VS.cfg.origens) || []).forEach(x => { sckDe[x.k] = x.sck; });
+  const linhas = vOrig().map(([k, l, c]) => {
+    const x = o[k] || {n:0, r:0, rn:0, rr:0};
+    return '<tr><td><span class="gar"><i style="background:' + c + '"></i>' + esc(l) + '</span></td><td>' + esc(k === 'outros' ? 'qualquer outro ou vazio' : (sckDe[k] || '—')) + '</td>' +
+      '<td>' + fNUM(x.n) + '</td><td>' + fBRL(x.r) + '</td><td>' + fPCT(div(x.r, T.r)) + '</td><td>' + fBRL(div(x.r, x.n)) + '</td><td>' + fNUM(x.rn) + (x.rr ? ' · ' + fBRL(x.rr) : '') + '</td></tr>';
+  }).join('');
+  if ($('vOrigBody')) $('vOrigBody').innerHTML = linhas + '<tr class="total"><td>Total</td><td>—</td><td>' + fNUM(T.n) + '</td><td>' + fBRL(T.r) + '</td><td>' + (T.r ? '100,00%' : '—') + '</td><td>' + fBRL(div(T.r, T.n)) + '</td><td>' + fNUM(T.rn) + '</td></tr>';
+  vRenderScks(T);
+}
+
+/* Tabela de vendas por SCK individual no período filtrado (SCKs cadastrados aparecem mesmo zerados). */
+function vRenderScks(T) {
+  const {de, ate} = vRange();
+  const m = {};
+  const pega = s => m[s] || (m[s] = {s: s, n:0, r:0, rn:0, rr:0, bk:0, bg:0});
+  ((VS.cfg && VS.cfg.origens) || []).forEach(x => String(x.sck || '').split(',').map(v => v.trim().toLowerCase()).filter(Boolean).forEach(pega));
+  VS.orig.forEach(x => { if (!vIn(x, de, ate)) return; const y = pega(x.s || ''); y.n += x.n; y.r += x.r; y.rn += x.rn; y.rr += x.rr; y.bk += x.bk || 0; y.bg += x.bg || 0; });
+  // Arena: página do teste ligada ao SCK pela letra (LP A -> ..._lpa).
+  const A = VS.arena && !VS.arena.erro ? VS.arena : null, porSck = {}, sckDaVar = {};
+  if (A) {
+    const ag = {};
+    A.dias.forEach(x => { if (!vIn(x, de, ate)) return; const y = ag[x.v] || (ag[x.v] = {u:0, ck:0}); y.u += x.u; y.ck += x.ck; });
+    A.variantes.forEach(v => {
+      const L = String(v.nome || v.id).trim().slice(-1).toLowerCase();
+      const sck = Object.keys(m).find(k => k.endsWith('_lp' + L));
+      if (!sck) return;
+      sckDaVar[v.id] = sck; porSck[sck] = Object.assign({nome: v.nome}, ag[v.id] || {u:0, ck:0});
+    });
+  }
+  // Só SCKs com página no teste da Arena ou com venda/reembolso no período (SCK cadastrado sem página e sem venda some).
+  const lista = Object.values(m).filter(x => x.n || x.rn || porSck[x.s])
+    .sort((a, b) => a.s.localeCompare(b.s));
+  const tot = {u:0, ck:0};
+  const html = lista.map(x => {
+    const a = porSck[x.s];
+    if (a) { tot.u += a.u; tot.ck += a.ck; }
+    const vis = a ? fNUM(a.u) : '—', ck = a ? fNUM(a.ck) : '—';
+    return '<tr><td>' + esc(x.s || '(sem SCK)') + '</td><td>' + esc(a ? a.nome : '—') + '</td><td>' + vis + '</td><td>' + ck + '</td><td>' + (a ? fPCT(div(a.ck, a.u)) : '—') + '</td>' +
+      '<td>' + fNUM(x.n) + '</td><td>' + (a ? fPCT(div(x.n, a.u)) : '—') + '</td><td>' + (a ? fPCT(div(x.n, a.ck)) : '—') + '</td>' +
+      '<td>' + fNUM(x.bk) + '</td><td>' + fNUM(x.bg) + '</td><td>' + fPCT(div(x.bk + x.bg, x.n)) + '</td>' +
+      '<td>' + fBRL(x.r) + '</td><td>' + fPCT(div(x.r, T.r)) + '</td><td>' + fBRL(div(x.r, x.n)) + '</td><td>' + fNUM(x.rn) + (x.rr ? ' · ' + fBRL(x.rr) : '') + '</td></tr>';
+  }).join('');
+  $('vSckBody').innerHTML = html + '<tr class="total"><td>Total</td><td>—</td><td>' + (A ? fNUM(tot.u) : '—') + '</td><td>' + (A ? fNUM(tot.ck) : '—') + '</td><td>' + (A ? fPCT(div(tot.ck, tot.u)) : '—') + '</td>' +
+    '<td>' + fNUM(T.n) + '</td><td>' + (A ? fPCT(div(T.n, tot.u)) : '—') + '</td><td>' + (A ? fPCT(div(T.n, tot.ck)) : '—') + '</td>' +
+    '<td>' + fNUM(T.bk) + '</td><td>' + fNUM(T.bg) + '</td><td>' + fPCT(div(T.bk + T.bg, T.n)) + '</td>' +
+    '<td>' + fBRL(T.r) + '</td><td>' + (T.r ? '100,00%' : '—') + '</td><td>' + fBRL(div(T.r, T.n)) + '</td><td>' + fNUM(T.rn) + '</td></tr>';
+  $('vArenaNote').textContent = !VS.arena ? '' : VS.arena.erro ? 'Arena indisponível: ' + VS.arena.erro :
+    'Arena (' + A.nome + '): visitantes sorteados com a página carregada, por dia de entrada; idas ao checkout em até ' + A.janelaDias + ' dias da entrada. Vendas, order bumps e faturamento (ingresso + bumps) vêm da Hotmart pelo SCK (inclui quem não passou pelo sorteio). Último visitante ' +
+    (A.ultimoVisitante ? new Date(A.ultimoVisitante).toLocaleString('pt-BR') : '—') + '; leitura ' + new Date(A.lidoEm).toLocaleString('pt-BR') + ' (atualiza a cada 5 min).';
+}
+
+function vRenderChart(de, ate) {
+  // Por dia: vendas de anúncios (barra), investimento e CPA (linhas). CPA = investimento ÷ vendas de anúncios, como no card.
+  const map = {}, get = d => map[d] || (map[d] = {s:0, ads:0});
+  VS.orig.forEach(x => { if (!vIn(x, de, ate) || !x.n || x.o !== 'ads') return; get(x.d).ads += x.n; });
+  VS.rows.forEach(r => { if (vIn(r, de, ate) && r.s) get(r.d).s += r.s; });
+  const days = Object.keys(map).sort();
+  if (VS.chart) { VS.chart.destroy(); VS.chart = null; }
+  if (!window.Chart || !days.length) return;
+  const tick = {color: '#72757e', font: {size: 10}};
+  const cpa = days.map(d => map[d].ads ? Math.round(map[d].s / map[d].ads * 100) / 100 : null);
+  const bars = [{type:'bar', label:'Vendas', data: days.map(d => map[d].ads), backgroundColor:'#3b82f666', borderColor:'#3b82f6', borderWidth:1, borderRadius:4, yAxisID:'qtd', order:3}];
+  try {
+    VS.chart = new Chart($('vChart'), {
+      data: {
+        labels: days.map(d => d.slice(8, 10) + '/' + d.slice(5, 7)),
+        datasets: bars.concat([
+          {type:'line', label:'Investimento', data: days.map(d => Math.round(map[d].s * 100) / 100), borderColor:'#c8cad0', backgroundColor:'#c8cad0', tension:.35, borderWidth:2, pointRadius:2.5, yAxisID:'money', order:1},
+          {type:'line', label:'CPA', data: cpa, borderColor:'#f5a524', backgroundColor:'#f5a524', tension:.35, borderWidth:2, borderDash:[5, 4], pointRadius:3, spanGaps:true, yAxisID:'money', order:0}
+        ])
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false, animation:false, interaction:{mode:'index', intersect:false},
+        plugins: {
+          legend: {labels: {color:'#a6a8b1', usePointStyle:true, boxWidth:10, font:{size:11}}},
+          tooltip: {backgroundColor:'#18191f', titleColor:'#fff', bodyColor:'#c8cad0', borderColor:'#343740', borderWidth:1, callbacks: {
+            title: it => it.length ? days[it[0].dataIndex] : '',
+            label: c => c.dataset.yAxisID === 'qtd' ? c.dataset.label + ': ' + fNUM(c.raw) : c.dataset.label + ': ' + (c.raw == null ? '— (sem venda de anúncio)' : fBRL(c.raw))
+          }}
+        },
+        scales: {
+          x: {ticks: tick, grid: {display:false}},
+          money: {position:'left', beginAtZero:true, ticks: Object.assign({callback: v => 'R$ ' + NUM.format(v)}, tick), grid: {color:'rgba(255,255,255,.055)'}},
+          qtd: {position:'right', beginAtZero:true, ticks: Object.assign({precision:0}, tick), grid: {display:false}, title: {display:true, text:'Vendas', color:'#72757e', font:{size:10}}}
+        }
+      }
+    });
+  } catch (e) { if (window.console) console.error(e); }
+}
+
+/* Status/orçamento da tabela de vendas: lê o mesmo cache de status do navegador, mas com estado próprio. */
+function vStatusView(level, id) {
+  const i = statusInfo(level, id);
+  if (!i) return VS.state === 'loading' || VS.state === 'idle' ? {k:'unknown', label:'Carregando...', cls:'b-unk'} : {k:'unknown', label:id ? 'Indisponível' : 'Sem ID', cls:'b-unk'};
+  if (i.status === 'PAUSED') return {k:'paused', label:'Desativado', cls:'b-off'};
+  if (i.status === 'ACTIVE' && i.effective === 'ACTIVE') return {k:'active', label:'Ativo', cls:'b-on'};
+  if (i.status === 'ACTIVE') return {k:'limited', label:'Não entregando', cls:'b-warn'};
+  return {k:'unknown', label:i.status === 'UNKNOWN' ? 'Desconhecido' : i.status, cls:'b-unk'};
+}
+function vBudgetView(level, id) {
+  const i = statusInfo(level, id);
+  if (!i) return {label: VS.state === 'ready' ? '—' : 'Carregando...', editable:false};
+  if (i.dailyBudget > 0) return {label: fBRL(i.dailyBudget / 100) + ' / dia', type:'DAILY', value:i.dailyBudget / 100, editable: i.accountOk};
+  if (i.lifetimeBudget > 0) return {label: fBRL(i.lifetimeBudget / 100) + ' total', note:'Vitalício', type:'LIFETIME', value:i.lifetimeBudget / 100, editable: i.accountOk};
+  return {label: level === 'campaign' ? 'Nos conjuntos' : 'Na campanha', note: level === 'campaign' ? 'ABO' : 'CBO', editable:false};
+}
+async function vLoadStatuses() {
+  if (VS.state === 'loading' || VS.state === 'error') return;
+  const ids = {ads:[], adsets:[], campaigns:[]}, lvl = VS.level, {de, ate} = vRange();
+  const add = (k, v) => { if (/^\d+$/.test(v || '') && !VS.fresh[k][v] && ids[k].indexOf(v) < 0) ids[k].push(v); };
+  VS.rows.forEach(r => {
+    if (!vIn(r, de, ate)) return;
+    if (lvl === 'campaign') { add('campaigns', r.ci); return; }
+    if (VS.drill.camp && kCamp(r) !== VS.drill.camp) return;
+    if (lvl === 'ad' && VS.drill.adset && kSet(r) !== VS.drill.adset) return;
+    if (lvl === 'adset') add('adsets', r.ai); else add('ads', r.ni);
+  });
+  if (!ids.ads.length && !ids.adsets.length && !ids.campaigns.length) { if (VS.state === 'idle') VS.state = 'ready'; return; }
+  VS.state = 'loading';
+  try {
+    const r = await rpc('getEntityStatuses', ids);
+    ['ads', 'adsets', 'campaigns'].forEach(k => { Object.assign(S.statuses[k], r[k] || {}); ids[k].forEach(id => { VS.fresh[k][id] = true; }); });
+    VS.state = 'ready';
+    saveStatusCache();
+  } catch (e) { VS.state = 'error'; vNotice([e.message], true); }
+  vRenderTable();
+}
+
+function vGroup(level) {
+  const {de, ate} = vRange(), map = {};
+  VS.rows.forEach(r => {
+    if (!vIn(r, de, ate)) return;
+    if (level !== 'campaign' && VS.drill.camp && kCamp(r) !== VS.drill.camp) return;
+    if (level === 'ad' && VS.drill.adset && kSet(r) !== VS.drill.adset) return;
+    let key, name;
+    if (level === 'campaign') { key = kCamp(r); name = r.c; }
+    else if (level === 'adset') { key = kSet(r); name = r.a; }
+    else { key = kAd(r); name = r.n; }
+    if (!name) return;
+    const x = map[key] || (map[key] = {key, name, id:'', campKey:'', campName:'', adsetKey:'', adsetName:'', t:{s:0, im:0, k:0, v:0, ic:0, vn:0, vr:0, rn:0, rr:0}});
+    const id = level === 'campaign' ? r.ci : level === 'adset' ? r.ai : r.ni;
+    if (id && !x.id) x.id = id;
+    x.campKey = kCamp(r); x.campName = r.c; x.adsetKey = kSet(r); x.adsetName = r.a;
+    for (const f in x.t) x.t[f] += r[f] || 0;
+  });
+  return Object.values(map);
+}
+function vSortVal(e, key, total) {
+  const m = e.m;
+  return ({name: norm(e.name), status: vStatusView(VS.level, e.id).label, spend: e.t.s, vendas: e.t.vn, receita: e.t.vr,
+    roas: m.roas == null ? -1 : m.roas, cpa: m.cpa == null ? Infinity : m.cpa, ticket: m.ticket || 0, reemb: e.t.rn,
+    cpm: m.cpm || 0, ctr: m.ctr || 0, connect: m.connect || 0, conv: m.conv || 0, share: total > 0 ? e.t.s / total : 0,
+    ck: e.t.ic, pageCk: m.pageCk || 0, ckVenda: m.ckVenda || 0, custoCk: m.custoCk == null ? Infinity : m.custoCk})[key];
+}
+
+function vRenderTable() {
+  const level = VS.level, cfg = V_COLS[level];
+  vLoadStatuses();
+  try {
+    const cr = $('vCrumb'), ativo = level !== 'campaign' && (VS.drill.campName || VS.drill.adsetName);
+    if (!ativo) { cr.hidden = true; cr.innerHTML = ''; }
+    else {
+      const chip = (rot, nome, acao) => '<span class="sel-chip"><span>' + rot + ': <b>' + esc(nome) + '</b></span><button type="button" data-vcrumb="' + acao + '" aria-label="Remover filtro de ' + rot.toLowerCase() + '" title="Remover">✕</button></span>';
+      cr.innerHTML = '<span class="sel-label">Mostrando apenas:</span>' + (VS.drill.campName ? chip('Campanha', VS.drill.campName, 'clearcamp') : '') + (VS.drill.adsetName && level === 'ad' ? chip('Conjunto', VS.drill.adsetName, 'clearadset') : '');
+      cr.hidden = false;
+    }
+
+    let list = vGroup(level);
+    const total = list.reduce((a, e) => a + e.t.s, 0);
+    list.forEach(e => { e.m = vMetrics(e.t); });
+    const q = norm($('vSearch').value), sf = $('vStatus').value;
+    list = list.filter(e => {
+      if (q && norm(e.name + ' ' + e.campName + ' ' + e.adsetName).indexOf(q) < 0) return false;
+      if (sf !== 'all' && vStatusView(level, e.id).k !== sf) return false;
+      return true;
+    });
+    list.sort((a, b) => {
+      const va = vSortVal(a, VS.sort.key, total), vb = vSortVal(b, VS.sort.key, total);
+      const c = typeof va === 'string' ? va.localeCompare(vb, 'pt-BR') : va - vb;
+      return VS.sort.dir === 'asc' ? c : -c;
+    });
+    VS.view = list;
+
+    const arrow = k => VS.sort.key === k ? '<span class="arrow">' + (VS.sort.dir === 'asc' ? '▲' : '▼') + '</span>' : '';
+    const th = (k, l) => '<th class="sortable" data-vsort="' + k + '">' + esc(l) + arrow(k) + '</th>';
+    $('vthead').innerHTML = '<th>Ativar / Desativar</th>' + th('name', cfg.label) + (level === 'ad' ? '<th>Prévia</th>' : '') + th('status', 'Status') + (cfg.budget ? '<th>Orçamento</th>' : '') +
+      th('spend', 'Investimento') + th('vendas', 'Vendas') + th('receita', 'Faturamento') + th('roas', 'ROAS') + th('cpa', 'CPA') + th('ticket', 'Ticket médio') + th('reemb', 'Reembolsos') +
+      th('cpm', 'CPM') + th('ctr', 'CTR') + th('connect', 'Connect Rate') + th('ck', 'Checkouts') + th('custoCk', 'Custo por checkout') + th('pageCk', 'Página → checkout') + th('ckVenda', 'Checkout → venda') + th('conv', 'Página → venda') + th('share', '% do investimento');
+
+    const colCount = $('vthead').children.length;
+    if (!list.length) {
+      $('vtbody').innerHTML = '<tr><td colspan="' + colCount + '" class="empty">' + (VS.rows.length ? 'Nenhum resultado para os filtros selecionados.' : 'Ainda sem dados da campanha de vendas. Rode cargaHistoricaMetaVendas no Apps Script e aguarde as vendas pelo webhook.') + '</td></tr>';
+    } else {
+      const T = {s:0, im:0, k:0, v:0, ic:0, vn:0, vr:0, rn:0, rr:0};
+      list.forEach(e => { for (const f in T) T[f] += e.t[f]; });
+      const Tm = vMetrics(T);
+      const roasCls = v => v == null ? '' : v >= 1 ? 'roas-good' : 'roas-bad';
+      let html = '<tr class="total"><td>—</td><td>Total (' + NUM.format(list.length) + (list.length === 1 ? ' item' : ' itens') + ')</td>' + (level === 'ad' ? '<td>—</td>' : '') + '<td>—</td>' + (cfg.budget ? '<td>—</td>' : '') +
+        '<td>' + fBRL(T.s) + '</td><td>' + fNUM(T.vn) + '</td><td>' + fBRL(T.vr) + '</td><td>' + fX(Tm.roas) + '</td><td>' + fBRL(Tm.cpa) + '</td><td>' + fBRL(Tm.ticket) + '</td><td>' + fNUM(T.rn) + '</td>' +
+        '<td>' + fBRL(Tm.cpm) + '</td><td>' + fPCT(Tm.ctr) + '</td><td>' + fPCT(Tm.connect) + '</td><td>' + fNUM(T.ic) + '</td><td>' + fBRL(Tm.custoCk) + '</td><td>' + fPCT(Tm.pageCk) + '</td><td>' + fPCT(Tm.ckVenda) + '</td><td>' + fPCT(Tm.conv) + '</td><td>100,00%</td></tr>';
+      html += list.map((e, i) => {
+        const nameCell = level === 'ad' ? esc(e.name) : '<button type="button" class="link" data-vdrill="' + level + '" data-vi="' + i + '"><span>' + esc(e.name) + '</span><span class="ar">›</span></button>';
+        const sv = vStatusView(level, e.id), info = statusInfo(level, e.id);
+        const can = !!(e.id && info && info.accountOk && (info.status === 'ACTIVE' || info.status === 'PAUSED'));
+        const on = info && info.status === 'ACTIVE';
+        const toggleTd = '<td><div class="toggle-wrap"><button type="button" class="toggle ' + (on ? 'on' : '') + '" data-vact="status" data-vi="' + i + '" ' + (can ? '' : 'disabled ') +
+          'aria-label="' + (on ? 'Desativar' : 'Ativar') + ' ' + esc(cfg.label.toLowerCase()) + '" title="' + (can ? (on ? 'Desativar' : 'Ativar') : (e.id ? 'Status indisponível' : 'Sem ID Meta')) + '"></button><span class="toggle-label">' + (on ? 'Ligado' : info && info.status === 'PAUSED' ? 'Desligado' : '—') + '</span></div></td>';
+        const statusTd = '<td><span class="badge ' + sv.cls + '">' + esc(sv.label) + '</span></td>';
+        let budgetTd = '';
+        if (cfg.budget) {
+          const b = vBudgetView(level, e.id);
+          budgetTd = '<td><div class="budget"><b>' + esc(b.label) + '</b>' + (b.note ? '<small>' + esc(b.note) + '</small>' : '') +
+            (b.editable ? '<button type="button" class="edit" data-vact="budget" data-vi="' + i + '" title="Alterar orçamento">✎</button>' : '') + '</div></td>';
+        }
+        const prev = level === 'ad' ? '<td>' + (e.id ? '<button type="button" class="preview-btn" data-vact="preview" data-vi="' + i + '">Ver prévia ↗</button>' : '<span>Sem Ad ID</span>') + '</td>' : '';
+        const tip2 = level === 'campaign' ? 'Clique para abrir os conjuntos' : level === 'adset' ? 'Clique para abrir os anúncios · Campanha: ' + e.campName : 'Campanha: ' + e.campName + ' · Conjunto: ' + e.adsetName;
+        return '<tr>' + toggleTd + '<td class="name-cell" data-tip="' + esc(e.name) + '" data-tip2="' + esc(tip2) + '">' + nameCell + '</td>' + prev + statusTd + budgetTd +
+          '<td>' + fBRL(e.t.s) + '</td><td>' + fNUM(e.t.vn) + '</td><td>' + fBRL(e.t.vr) + '</td><td class="' + roasCls(e.m.roas) + '">' + fX(e.m.roas) + '</td><td>' + fBRL(e.m.cpa) + '</td><td>' + fBRL(e.m.ticket) + '</td><td>' + fNUM(e.t.rn) + '</td>' +
+          '<td>' + fBRL(e.m.cpm) + '</td><td>' + fPCT(e.m.ctr) + '</td><td>' + fPCT(e.m.connect) + '</td><td>' + fNUM(e.t.ic) + '</td><td>' + fBRL(e.m.custoCk) + '</td><td>' + fPCT(e.m.pageCk) + '</td><td>' + fPCT(e.m.ckVenda) + '</td><td>' + fPCT(e.m.conv) + '</td><td>' + fPCT(total > 0 ? e.t.s / total : 0) + '</td></tr>';
+      }).join('');
+      $('vtbody').innerHTML = html;
+    }
+
+    const {de, ate} = vRange(), un = vSum(VS.rows.filter(r => vIn(r, de, ate)));
+    $('vNote').textContent = un.un ? fNUM(un.un) + ' vendas de anúncio (' + fBRL(un.ur) + ') sem rastreio até a campanha: chegaram com o SCK de anúncio, mas sem adid/UTM que bata com o Meta. Elas entram no ROAS geral, mas não nesta tabela.' : '';
+  } catch (err) {
+    $('vtbody').innerHTML = '<tr><td colspan="20" class="empty">Erro ao montar a tabela de vendas: ' + esc(err && err.message ? err.message : err) + '</td></tr>';
+    if (window.console) console.error(err);
+  }
+}
+function vSetLevel(level) {
+  VS.level = level;
+  document.querySelectorAll('.vtab').forEach(b => b.classList.toggle('active', b.dataset.vlevel === level));
+  $('vSearch').value = '';
+  vRenderTable();
+}
+
+function vRenderDiag() {
+  const V = VS.diag, li = [];
+  if (VS.err) li.push('Erro ao ler vendas: ' + VS.err);
+  if (V) {
+    const P = V.porOrigem || {}, M = V.match || {};
+    li.push('Vendas Hotmart: ' + NUM.format(V.linhas) + ' transações na aba · ' + NUM.format(V.aprovadas) + ' aprovadas · ' + NUM.format(V.reembolsadas) + ' reembolso/chargeback · ' + NUM.format(V.pendentes) + ' com outro status (não contam)' +
+      (V.statusVistos && V.statusVistos.length ? ' · status vistos: ' + V.statusVistos.join(', ') : '') + '.');
+    li.push('Fora do produto configurado: ' + NUM.format(V.foraDoProduto) + (V.produtosIgnorados && V.produtosIgnorados.length ? ' (' + V.produtosIgnorados.join(', ') + ')' : '') + ' · sem data: ' + NUM.format(V.semData) + ' · antes do início: ' + NUM.format(V.antesDoInicio) + '.');
+    li.push('Vendas por SCK: ' + vOrig().filter(([k]) => k !== 'outros').map(([k, l]) => l.toLowerCase() + ' ' + NUM.format(P[k] || 0)).join(' · ') + ' · sem SCK reconhecido ' + NUM.format(P.outros || 0) +
+      (V.sckOutros && V.sckOutros.length ? ' (' + V.sckOutros.join(', ') + ')' : '') + '.');
+    li.push('Cruzamento venda x Meta: ' + NUM.format(M.anuncio || 0) + ' por anúncio · ' + NUM.format(M.conjunto || 0) + ' por conjunto · ' + NUM.format(M.campanha || 0) + ' por campanha · ' + NUM.format(M.semMatch || 0) + ' sem rastreio.');
+    li.push('Meta vendas: ' + NUM.format(V.metaRows || 0) + ' registros (sem Ad ID: ' + NUM.format(V.metaSemId || 0) + ') · checkouts iniciados (pixel): ' + NUM.format(V.metaCheckouts || 0) + ' · fila Hotmart: ' + NUM.format(V.filaPendentes || 0) + ' pendentes, ' + NUM.format(V.filaErros || 0) + ' com erro.');
+  }
+  $('vDiag').innerHTML = li.length ? li.map(x => '<li>' + esc(x) + '</li>').join('') : '<li>Aguardando dados.</li>';
+}
+
+function vAfterWrite() { VS.state = 'idle'; VS.fresh = {ads:{}, adsets:{}, campaigns:{}}; vRenderTable(); loadHistory(); }
+function vToggleStatus(e, level) {
+  const info = statusInfo(level, e.id); if (!info) return;
+  const next = info.status === 'ACTIVE' ? 'PAUSED' : 'ACTIVE';
+  if (!confirm('Deseja realmente ' + (next === 'PAUSED' ? 'desativar' : 'ativar') + ' esta ' + TYPE_LABEL[level] + '?\n\n' + e.name)) return;
+  rpc('setEntityStatus', TYPE[level], e.id, next, S.token).then(vAfterWrite).catch(err => { vNotice([err.message], true); vRenderTable(); });
+}
+function vEditBudget(e, level) {
+  const b = vBudgetView(level, e.id); if (!b.editable) return;
+  const txt = prompt('Novo orçamento ' + (b.type === 'DAILY' ? 'diário' : 'vitalício') + ' em R$ para:\n' + e.name, b.value.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}));
+  if (txt === null) return;
+  let t = txt.trim().replace(/R\$|\s/g, ''); if (t.indexOf(',') > -1) t = t.replace(/\./g, '').replace(',', '.');
+  const v = Number(t);
+  if (!isFinite(v) || v < 1) { alert('Informe um valor de pelo menos R$ 1,00.'); return; }
+  if (!confirm('Confirmar novo orçamento ' + (b.type === 'DAILY' ? 'diário' : 'vitalício') + ' de ' + fBRL(v) + '?')) return;
+  rpc('setEntityBudget', TYPE[level], e.id, v, b.type, S.token).then(vAfterWrite).catch(err => { vNotice([err.message], true); vRenderTable(); });
+}
+function vOpenPreview(e) {
+  if (igOk(VS.links[e.id])) { window.open(VS.links[e.id], '_blank', 'noopener'); return; }
+  openPreview(e);
+}
+async function vImport() {
+  const btn = $('vImportBtn'); btn.disabled = true; vNotice(['Importando últimos 7 dias da campanha de vendas no Meta. Aguarde...']);
+  try {
+    const r = await rpc('syncMetaVendasSheet', S.token);
+    try { await rpc('syncCentral', S.token); } catch (x) { vNotice(['Meta importado, mas a Central não atualizou: ' + x.message], true); }
+    vNotice(['Meta vendas importado: ' + r.period.since + ' a ' + r.period.until + ' · ' + NUM.format(r.importedRows) + ' registros.' + (r.hasMore ? ' Houve limite de tempo; clique novamente.' : '')]);
+    await loadSales();
+  } catch (e) { vNotice(['Falha na importação de vendas: ' + e.message], true); }
+  finally { btn.disabled = false; }
+}
+
+/* Troca de visualização Leads x Vendas (só esconde/mostra seções; o histórico aparece nas duas). */
+function setView(view, scroll) {
+  const vendas = view === 'sales';
+  document.body.classList.toggle('view-sales', vendas);
+  document.querySelectorAll('.view-switch button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  const navs = document.querySelectorAll('.nav button');
+  if (vendas) navs.forEach(b => b.classList.toggle('active', b.dataset.target === 'sales'));
+  else if (!document.querySelector('.nav button.active:not([data-target="sales"])')) navs.forEach(b => b.classList.toggle('active', b.dataset.target === 'top'));
+  try { localStorage.setItem('vita_view', view); } catch (e) {}
+  if (vendas) { renderSales(); if (scroll) window.scrollTo({top:0}); }
+  else if (S.chart) S.chart.resize();
+}
+
+function bindSales() {
+  document.querySelectorAll('.view-switch button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view, true)));
+  // Menu lateral: "Vendas" abre a visualização de vendas; os outros itens voltam para leads (depois da rolagem original).
+  document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.target;
+    if (t === 'sales') setView('sales', true);
+    else if (t !== 'history' && document.body.classList.contains('view-sales')) {
+      setView('leads');
+      const el = $(t); if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }));
+  try { if (localStorage.getItem('vita_view') === 'sales') setView('sales'); } catch (e) {}
+  $('refreshBtn').addEventListener('click', () => loadSales());
+  ['vSince', 'vUntil'].forEach(id => $(id).addEventListener('change', renderSales));
+  $('vResetBtn').onclick = () => {
+    $('vSearch').value = ''; $('vStatus').value = 'all'; VS.drill = vEmptyDrill();
+    const days = VS.rows.map(r => r.d).concat(VS.orig.map(r => r.d)).filter(Boolean).sort();
+    $('vSince').value = days[0] || ''; $('vUntil').value = days[days.length - 1] || '';
+    vSetLevel('campaign'); renderSales();
+  };
+  document.querySelectorAll('.vtab').forEach(b => b.onclick = () => {
+    const l = b.dataset.vlevel;
+    if (l === 'campaign') VS.drill = vEmptyDrill();
+    else if (l === 'adset') { VS.drill.adset = ''; VS.drill.adsetName = ''; }
+    vSetLevel(l);
+  });
+  $('vSearch').addEventListener('input', vRenderTable); $('vStatus').addEventListener('change', vRenderTable);
+  $('vthead').addEventListener('click', ev => {
+    const th = ev.target.closest('th[data-vsort]'); if (!th) return;
+    const k = th.dataset.vsort;
+    VS.sort = VS.sort.key === k ? {key:k, dir:VS.sort.dir === 'asc' ? 'desc' : 'asc'} : {key:k, dir:(k === 'name' || k === 'status') ? 'asc' : 'desc'};
+    vRenderTable();
+  });
+  $('vCrumb').addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-vcrumb]'); if (!b) return;
+    if (b.dataset.vcrumb === 'clearcamp') VS.drill = vEmptyDrill();
+    else { VS.drill.adset = ''; VS.drill.adsetName = ''; }
+    vRenderTable();
+  });
+  $('vtbody').addEventListener('click', ev => {
+    const el = ev.target.closest('[data-vi]'); if (!el) return;
+    const e = VS.view[Number(el.dataset.vi)]; if (!e) return;
+    const level = VS.level;
+    if (el.dataset.vdrill === 'campaign') { VS.drill = {camp:e.campKey, campName:e.campName, adset:'', adsetName:''}; vSetLevel('adset'); return; }
+    if (el.dataset.vdrill === 'adset') { VS.drill = {camp:e.campKey, campName:e.campName, adset:e.adsetKey, adsetName:e.adsetName}; vSetLevel('ad'); return; }
+    const act = el.dataset.vact;
+    if (act === 'preview') vOpenPreview(e);
+    else if (act === 'status') requireAuth(() => vToggleStatus(e, level));
+    else if (act === 'budget') requireAuth(() => vEditBudget(e, level));
+  });
+  $('vImportBtn').onclick = () => requireAuth(vImport);
+}
+
+bind();
+bindSales();
+iniciarAcesso();
+</script>
+</body>
+</html>
