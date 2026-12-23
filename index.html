@@ -228,6 +228,7 @@ body.view-sales .sales{margin-top:0}
       <div id="trackBadge" class="track-badge" title="Leads cruzados com o Meta ÷ total de leads (respeita os filtros)">Leads rastreados<b>—</b></div>
       <div id="updated" class="updated" aria-live="polite"></div>
       <button class="btn" id="importBtn" type="button" hidden>Importar Meta Ads</button>
+      <button class="btn" id="acessosBtn" type="button" hidden>Acessos</button>
       <button class="btn" id="authBtn" type="button">Entrar</button>
       <button class="btn primary" id="refreshBtn" type="button">↻ Atualizar dados</button>
     </div>
@@ -360,6 +361,16 @@ body.view-sales .sales{margin-top:0}
 </main>
 
 <!-- login -->
+<div class="modal" id="acessosModal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="acessosTitulo" style="width:min(520px,100%);max-height:88vh;overflow:auto">
+    <h2 id="acessosTitulo">Acessos</h2>
+    <p>Toda conta @4blue.com.br entra para visualizar. Aqui você define quem também altera campanhas, orçamento e metas.</p>
+    <form id="acessosForm" class="field" style="display:flex;gap:8px"><input id="acessosEmail" type="email" placeholder="nome@4blue.com.br" required style="flex:1"><button class="btn primary" type="submit">Liberar</button></form>
+    <div id="acessosErr" class="err" role="alert"></div>
+    <div id="acessosLista" style="font-size:12px"></div>
+    <div class="actions"><button class="btn" type="button" id="acessosFechar">Fechar</button></div>
+  </div>
+</div>
 <div class="modal" id="loginModal" hidden>
   <form class="dialog" id="loginForm" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <h2 id="loginTitle">Acesso administrativo</h2>
@@ -974,7 +985,7 @@ function entrarGoogle(resp) {
   $('gateErr').textContent = 'Entrando...';
   chamar({ acao: 'login', credential: resp.credential }).then(r => {
     if (!r.ok) { $('gateErr').textContent = r.erro; return; }
-    G = { token: r.token, email: r.email, nome: r.nome, admin: r.admin };
+    G = { token: r.token, email: r.email, nome: r.nome, admin: r.admin, dono: r.dono };
     try { sessionStorage.setItem('wpe_conta', JSON.stringify(G)); } catch (x) {}
     abrirPainel();
   }).catch(() => { $('gateErr').textContent = 'Não consegui falar com o servidor. Tente de novo.'; });
@@ -988,9 +999,38 @@ function esquecerConta(msg) {
 function abrirPainel() {
   const g = $('gate'); g.hidden = true; g.style.display = 'none';
   S.token = G.admin ? G.token : ''; S.user = G.admin ? G.email : '';
-  refreshAuthUi(); setView('sales'); loadSales();
+  $('acessosBtn').hidden = !G.dono; refreshAuthUi(); setView('sales'); loadSales();
+}
+function desenharAcessos(r) {
+  const lista = $('acessosLista'); lista.textContent = '';
+  const linha = (email, papel, botao) => {
+    const d = document.createElement('div'); d.style.cssText = 'display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #1d2027';
+    const t = document.createElement('div'); t.style.flex = '1'; t.textContent = email;
+    const s = document.createElement('div'); s.style.cssText = 'color:var(--dim);font-size:11px';
+    s.textContent = papel + (r.entradas[email] ? ' · último acesso ' + r.entradas[email] : ' · ainda não entrou');
+    t.appendChild(s); d.appendChild(t); if (botao) d.appendChild(botao); lista.appendChild(d);
+  };
+  const botao = (texto, email, liberar) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = texto; b.onclick = () => salvarAcesso(email, liberar, b); return b; };
+  r.donos.forEach(e => linha(e, 'Coordenação'));
+  r.editores.forEach(e => linha(e, 'Pode alterar', botao('Retirar', e, false)));
+  Object.keys(r.entradas).filter(e => r.donos.indexOf(e) < 0 && r.editores.indexOf(e) < 0).forEach(e => linha(e, 'Só visualiza', botao('Liberar', e, true)));
+}
+function pedirAcessos(dados, botao) {
+  $('acessosErr').textContent = ''; if (botao) botao.disabled = true;
+  return chamar(Object.assign({ acesso: G.token }, dados)).then(r => {
+    if (r.sessao) return esquecerConta('Sua sessão expirou. Entre de novo.');
+    if (!r.ok) { $('acessosErr').textContent = r.erro; return; }
+    desenharAcessos(r); return r;
+  }).catch(() => { $('acessosErr').textContent = 'Não consegui falar com o servidor.'; }).finally(() => { if (botao) botao.disabled = false; });
+}
+function salvarAcesso(email, liberar, botao) { return pedirAcessos({ acao: 'acessoSalvar', email, liberar }, botao); }
+function ligarAcessos() {
+  $('acessosBtn').onclick = () => { $('acessosModal').hidden = false; $('acessosLista').textContent = 'Carregando...'; pedirAcessos({ acao: 'acessos' }); };
+  $('acessosFechar').onclick = () => { $('acessosModal').hidden = true; };
+  $('acessosForm').onsubmit = ev => { ev.preventDefault(); salvarAcesso($('acessosEmail').value, true, ev.submitter).then(r => { if (r) $('acessosEmail').value = ''; }); };
 }
 function iniciarAcesso() {
+  ligarAcessos();
   try { G = Object.assign(G, JSON.parse(sessionStorage.getItem('wpe_conta') || '{}')); } catch (x) {}
   if (G.token) abrirPainel(); else mostrarGate('');
 
